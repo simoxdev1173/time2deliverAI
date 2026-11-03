@@ -1,0 +1,3004 @@
+{
+  "available": true,
+  "model_id": "726c0c2c7e13",
+  "trained_at": "2026-11-03T10:53:07.256466+00:00",
+  "rows": 41522,
+  "test_rows": 8151,
+  "metrics": {
+    "mae": 3.1420006553998694,
+    "rmse": 3.944212275693536,
+    "r2": 0.8237833679834186
+  },
+  "categories": {
+    "weather": [
+      "Cloudy",
+      "Fog",
+      "Sandstorms",
+      "Stormy",
+      "Sunny",
+      "Windy"
+    ],
+    "traffic": [
+      "High",
+      "Jam",
+      "Low",
+      "Medium"
+    ],
+    "vehicle": [
+      "bicycle",
+      "electric_scooter",
+      "motorcycle",
+      "scooter"
+    ],
+    "festival": [
+      "No",
+      "Yes"
+    ],
+    "city": [
+      "Metropolitan",
+      "Semi-Urban",
+      "Urban"
+    ],
+    "order_type": [
+      "Buffet",
+      "Drinks",
+      "Meal",
+      "Snack"
+    ]
+  },
+  "ranges": {
+    "distance_km": {
+      "min": 1.4650694288682353,
+      "max": 20.96951834437969
+    },
+    "order_hour": {
+      "min": 0.0,
+      "max": 23.916666666666668
+    },
+    "age": {
+      "min": 20.0,
+      "max": 50.0
+    },
+    "ratings": {
+      "min": 1.0,
+      "max": 5.0
+    },
+    "vehicle_condition": {
+      "min": 0.0,
+      "max": 3.0
+    },
+    "multiple_deliveries": {
+      "min": 0.0,
+      "max": 3.0
+    }
+  },
+  "features": [
+    "distance_km",
+    "order_hour",
+    "age",
+    "ratings",
+    "vehicle_condition",
+    "multiple_deliveries",
+    "weather",
+    "traffic",
+    "vehicle",
+    "festival",
+    "city",
+    "order_type"
+  ],
+  "sklearn_version": "1.7.2",
+  "source_sha256": "d293b6fc7157aef30fb34301216a3432ec895d407ce2ea9edddf942b416cdde1",
+  "source": "https://www.kaggle.com/datasets/gauravmalik26/food-delivery-dataset",
+  "random_seed": 42,
+  "model_name": "Histogram gradient boosting",
+  "fit_rows": 41522,
+  "validation_comparison": [
+    {
+      "name": "Median baseline",
+      "mae": 7.49608955681644,
+      "rmse": 9.316200748208637,
+      "r2": -0.0023828552500042566
+    },
+    {
+      "name": "Histogram gradient boosting",
+      "mae": 3.101590025633183,
+      "rmse": 3.850302356138193,
+      "r2": 0.8287834966388908
+    },
+    {
+      "name": "Régression linéaire",
+      "mae": 4.7577896268373365,
+      "rmse": 5.960930876328242,
+      "r2": 0.58962194877226
+    },
+    {
+      "name": "Forêt aléatoire",
+      "mae": 3.1656781603121438,
+      "rmse": 3.9606490407846264,
+      "r2": 0.8188290028911956
+    }
+  ],
+  "evaluation_note": "Metrics are from untouched courier-group holdout; deployed pipeline refitted on all cleaned labeled rows.",
+  "distribution": [
+    {
+      "name": "0–5",
+      "count": 0
+    },
+    {
+      "name": "5–10",
+      "count": 0
+    },
+    {
+      "name": "10–15",
+      "count": 3386
+    },
+    {
+      "name": "15–20",
+      "count": 7954
+    },
+    {
+      "name": "20–25",
+      "count": 7441
+    },
+    {
+      "name": "25–30",
+      "count": 9177
+    },
+    {
+      "name": "30–35",
+      "count": 5506
+    },
+    {
+      "name": "35–40",
+      "count": 3866
+    },
+    {
+      "name": "40–45",
+      "count": 2549
+    },
+    {
+      "name": "45–50",
+      "count": 1254
+    },
+    {
+      "name": "50–55",
+      "count": 389
+    },
+    {
+      "name": "55–60",
+      "count": 0
+    }
+  ],
+  "traffic": [
+    {
+      "name": "Low",
+      "minutes": 21.280808797445903
+    },
+    {
+      "name": "Medium",
+      "minutes": 26.736406265589146
+    },
+    {
+      "name": "High",
+      "minutes": 27.21156697973307
+    },
+    {
+      "name": "Jam",
+      "minutes": 31.18857142857143
+    }
+  ],
+  "weather": [
+    {
+      "name": "Sunny",
+      "minutes": 21.895091290032923
+    },
+    {
+      "name": "Sandstorms",
+      "minutes": 25.877717787830147
+    },
+    {
+      "name": "Stormy",
+      "minutes": 25.89209463358338
+    },
+    {
+      "name": "Windy",
+      "minutes": 26.13883981154299
+    },
+    {
+      "name": "Cloudy",
+      "minutes": 28.931550646708327
+    },
+    {
+      "name": "Fog",
+      "minutes": 28.992818155702384
+    }
+  ],
+  "feature_importance": [
+    {
+      "name": "weather",
+      "importance": 0.20435042000217044
+    },
+    {
+      "name": "traffic",
+      "importance": 0.19612334843659623
+    },
+    {
+      "name": "distance_km",
+      "importance": 0.16111854680875215
+    },
+    {
+      "name": "age",
+      "importance": 0.1420207635093489
+    },
+    {
+      "name": "ratings",
+      "importance": 0.11873479461537614
+    },
+    {
+      "name": "vehicle_condition",
+      "importance": 0.10514139170970747
+    },
+    {
+      "name": "multiple_deliveries",
+      "importance": 0.05137564793066786
+    },
+    {
+      "name": "festival",
+      "importance": 0.012533401094836721
+    },
+    {
+      "name": "city",
+      "importance": 0.004922325466173334
+    },
+    {
+      "name": "order_hour",
+      "importance": 0.0034084209699089592
+    },
+    {
+      "name": "vehicle",
+      "importance": 0.0002709394564617953
+    },
+    {
+      "name": "order_type",
+      "importance": 0.0
+    }
+  ],
+  "scatter": [
+    {
+      "actual": 20,
+      "predicted": 22.84173304707992,
+      "distance": 19.04257751774588,
+      "time": 20
+    },
+    {
+      "actual": 20,
+      "predicted": 21.813735519240595,
+      "distance": 10.906004120262432,
+      "time": 20
+    },
+    {
+      "actual": 31,
+      "predicted": 35.67499437758988,
+      "distance": 20.180839155827968,
+      "time": 31
+    },
+    {
+      "actual": 21,
+      "predicted": 25.75156673439839,
+      "distance": 6.049797265702894,
+      "time": 21
+    },
+    {
+      "actual": 28,
+      "predicted": 21.712333191973684,
+      "distance": 9.193385738004888,
+      "time": 28
+    },
+    {
+      "actual": 30,
+      "predicted": 29.678188205352676,
+      "distance": 10.906008574336434,
+      "time": 30
+    },
+    {
+      "actual": 27,
+      "predicted": 27.778705510539563,
+      "distance": 19.666019775540047,
+      "time": 27
+    },
+    {
+      "actual": 28,
+      "predicted": 23.857475983486054,
+      "distance": 4.596446072050615,
+      "time": 28
+    },
+    {
+      "actual": 31,
+      "predicted": 32.75393025768047,
+      "distance": 7.6835674714112745,
+      "time": 31
+    },
+    {
+      "actual": 19,
+      "predicted": 18.81535984062242,
+      "distance": 6.2321588670417665,
+      "time": 19
+    },
+    {
+      "actual": 11,
+      "predicted": 20.208346523922565,
+      "distance": 4.537424377626163,
+      "time": 11
+    },
+    {
+      "actual": 23,
+      "predicted": 23.88900485459107,
+      "distance": 1.5527023030482423,
+      "time": 23
+    },
+    {
+      "actual": 16,
+      "predicted": 17.490637785183864,
+      "distance": 4.537424377626163,
+      "time": 16
+    },
+    {
+      "actual": 28,
+      "predicted": 24.63039563529675,
+      "distance": 10.867315472600545,
+      "time": 28
+    },
+    {
+      "actual": 28,
+      "predicted": 20.980476448656674,
+      "distance": 12.253545599831812,
+      "time": 28
+    },
+    {
+      "actual": 22,
+      "predicted": 24.033786039558727,
+      "distance": 2.930073913636998,
+      "time": 22
+    },
+    {
+      "actual": 36,
+      "predicted": 33.91634566818461,
+      "distance": 9.179289366985605,
+      "time": 36
+    },
+    {
+      "actual": 38,
+      "predicted": 41.798647280650044,
+      "distance": 16.38491731854766,
+      "time": 38
+    },
+    {
+      "actual": 31,
+      "predicted": 34.047118340644566,
+      "distance": 4.596884056118296,
+      "time": 31
+    },
+    {
+      "actual": 29,
+      "predicted": 29.035565870092494,
+      "distance": 7.790536027572854,
+      "time": 29
+    },
+    {
+      "actual": 27,
+      "predicted": 30.811818750627328,
+      "distance": 17.072895488454613,
+      "time": 27
+    },
+    {
+      "actual": 30,
+      "predicted": 27.393166708903433,
+      "distance": 13.969136262696317,
+      "time": 30
+    },
+    {
+      "actual": 49,
+      "predicted": 40.260383778399806,
+      "distance": 12.29420447254591,
+      "time": 49
+    },
+    {
+      "actual": 18,
+      "predicted": 18.273965568122158,
+      "distance": 1.5292998068749615,
+      "time": 18
+    },
+    {
+      "actual": 19,
+      "predicted": 13.73291000568059,
+      "distance": 4.663664671640895,
+      "time": 19
+    },
+    {
+      "actual": 29,
+      "predicted": 21.879809076580333,
+      "distance": 13.631290037383538,
+      "time": 29
+    },
+    {
+      "actual": 22,
+      "predicted": 22.260194103434518,
+      "distance": 3.02610037772109,
+      "time": 22
+    },
+    {
+      "actual": 15,
+      "predicted": 18.62812442804342,
+      "distance": 1.5368442110315812,
+      "time": 15
+    },
+    {
+      "actual": 37,
+      "predicted": 33.41136105470535,
+      "distance": 13.830103824771955,
+      "time": 37
+    },
+    {
+      "actual": 34,
+      "predicted": 37.45575281016793,
+      "distance": 13.789504409871698,
+      "time": 34
+    },
+    {
+      "actual": 26,
+      "predicted": 27.978949168109526,
+      "distance": 20.179061197016708,
+      "time": 26
+    },
+    {
+      "actual": 32,
+      "predicted": 28.27810189949172,
+      "distance": 5.962210921072818,
+      "time": 32
+    },
+    {
+      "actual": 19,
+      "predicted": 20.52451540035662,
+      "distance": 14.022340881712742,
+      "time": 19
+    },
+    {
+      "actual": 29,
+      "predicted": 23.418125398669073,
+      "distance": 9.31497833570581,
+      "time": 29
+    },
+    {
+      "actual": 22,
+      "predicted": 19.22566756877375,
+      "distance": 1.5525842261405745,
+      "time": 22
+    },
+    {
+      "actual": 24,
+      "predicted": 24.877516336977802,
+      "distance": 10.86508074568392,
+      "time": 24
+    },
+    {
+      "actual": 22,
+      "predicted": 24.787995383829625,
+      "distance": 5.992284604876377,
+      "time": 22
+    },
+    {
+      "actual": 29,
+      "predicted": 25.381139717564526,
+      "distance": 10.569611945878036,
+      "time": 29
+    },
+    {
+      "actual": 26,
+      "predicted": 24.445911318072703,
+      "distance": 3.1053742651808514,
+      "time": 26
+    },
+    {
+      "actual": 16,
+      "predicted": 17.02179070833375,
+      "distance": 1.532266905975604,
+      "time": 16
+    },
+    {
+      "actual": 17,
+      "predicted": 18.638609375831454,
+      "distance": 7.546686700137572,
+      "time": 17
+    },
+    {
+      "actual": 19,
+      "predicted": 17.473446468986783,
+      "distance": 6.081100213373274,
+      "time": 19
+    },
+    {
+      "actual": 23,
+      "predicted": 25.501142984416585,
+      "distance": 19.395211284933268,
+      "time": 23
+    },
+    {
+      "actual": 18,
+      "predicted": 21.35079569043599,
+      "distance": 13.735924788221062,
+      "time": 18
+    },
+    {
+      "actual": 13,
+      "predicted": 15.760056234332655,
+      "distance": 4.494172262233993,
+      "time": 13
+    },
+    {
+      "actual": 39,
+      "predicted": 42.85579172316877,
+      "distance": 16.393834524897404,
+      "time": 39
+    },
+    {
+      "actual": 19,
+      "predicted": 16.28483694582442,
+      "distance": 9.22087871144038,
+      "time": 19
+    },
+    {
+      "actual": 44,
+      "predicted": 37.16103795139563,
+      "distance": 11.983450116664145,
+      "time": 44
+    },
+    {
+      "actual": 29,
+      "predicted": 32.71115114659661,
+      "distance": 12.464386675638169,
+      "time": 29
+    },
+    {
+      "actual": 33,
+      "predicted": 37.23884782638734,
+      "distance": 16.853548184925515,
+      "time": 33
+    },
+    {
+      "actual": 27,
+      "predicted": 30.96685387989719,
+      "distance": 16.38491731854766,
+      "time": 27
+    },
+    {
+      "actual": 26,
+      "predicted": 30.40567082948497,
+      "distance": 6.040521245457206,
+      "time": 26
+    },
+    {
+      "actual": 31,
+      "predicted": 27.716028893033027,
+      "distance": 4.610620073503543,
+      "time": 31
+    },
+    {
+      "actual": 33,
+      "predicted": 23.868170333823308,
+      "distance": 7.490076315922382,
+      "time": 33
+    },
+    {
+      "actual": 48,
+      "predicted": 40.720207447191996,
+      "distance": 13.406494172143054,
+      "time": 48
+    },
+    {
+      "actual": 39,
+      "predicted": 33.617966880986124,
+      "distance": 10.707021253918148,
+      "time": 39
+    },
+    {
+      "actual": 26,
+      "predicted": 22.201730186779997,
+      "distance": 7.56695954356353,
+      "time": 26
+    },
+    {
+      "actual": 25,
+      "predicted": 21.85177671584393,
+      "distance": 6.209744011093969,
+      "time": 25
+    },
+    {
+      "actual": 37,
+      "predicted": 37.36843694938056,
+      "distance": 19.47145181014232,
+      "time": 37
+    },
+    {
+      "actual": 51,
+      "predicted": 47.1251797799311,
+      "distance": 17.098491136165116,
+      "time": 51
+    },
+    {
+      "actual": 35,
+      "predicted": 32.8200985006758,
+      "distance": 13.405937090067937,
+      "time": 35
+    },
+    {
+      "actual": 25,
+      "predicted": 22.27300323857041,
+      "distance": 13.99055586867234,
+      "time": 25
+    },
+    {
+      "actual": 24,
+      "predicted": 24.05383042228716,
+      "distance": 12.233752208089737,
+      "time": 24
+    },
+    {
+      "actual": 19,
+      "predicted": 17.673042140657408,
+      "distance": 1.4898306448568601,
+      "time": 19
+    },
+    {
+      "actual": 25,
+      "predicted": 22.582322369821256,
+      "distance": 12.116912584755996,
+      "time": 25
+    },
+    {
+      "actual": 26,
+      "predicted": 30.745044075274063,
+      "distance": 4.587767715856118,
+      "time": 26
+    },
+    {
+      "actual": 27,
+      "predicted": 26.650704260064106,
+      "distance": 20.25381333519063,
+      "time": 27
+    },
+    {
+      "actual": 27,
+      "predicted": 24.053985580747188,
+      "distance": 9.326441201014994,
+      "time": 27
+    },
+    {
+      "actual": 18,
+      "predicted": 18.533697290733297,
+      "distance": 1.552683458752018,
+      "time": 18
+    },
+    {
+      "actual": 14,
+      "predicted": 13.473873730988082,
+      "distance": 1.5522351845661642,
+      "time": 14
+    },
+    {
+      "actual": 35,
+      "predicted": 39.26377802174464,
+      "distance": 10.564988694567147,
+      "time": 35
+    },
+    {
+      "actual": 26,
+      "predicted": 22.428079629146886,
+      "distance": 12.253545599831812,
+      "time": 26
+    },
+    {
+      "actual": 25,
+      "predicted": 21.425038979012957,
+      "distance": 13.829696734471051,
+      "time": 25
+    },
+    {
+      "actual": 12,
+      "predicted": 14.539598543023578,
+      "distance": 20.887464355924983,
+      "time": 12
+    },
+    {
+      "actual": 25,
+      "predicted": 26.127904526300338,
+      "distance": 14.022315330053813,
+      "time": 25
+    },
+    {
+      "actual": 18,
+      "predicted": 19.159351160191687,
+      "distance": 1.5203468277296832,
+      "time": 18
+    },
+    {
+      "actual": 23,
+      "predicted": 24.06268119528999,
+      "distance": 9.220431430342908,
+      "time": 23
+    },
+    {
+      "actual": 30,
+      "predicted": 34.99281539047346,
+      "distance": 10.880665860526864,
+      "time": 30
+    },
+    {
+      "actual": 29,
+      "predicted": 22.50063111416364,
+      "distance": 10.867449761677944,
+      "time": 29
+    },
+    {
+      "actual": 27,
+      "predicted": 28.56372040518904,
+      "distance": 19.341010267840677,
+      "time": 27
+    },
+    {
+      "actual": 34,
+      "predicted": 37.54084999037083,
+      "distance": 20.968682842058037,
+      "time": 34
+    },
+    {
+      "actual": 15,
+      "predicted": 20.28541693322623,
+      "distance": 10.56952938468932,
+      "time": 15
+    },
+    {
+      "actual": 23,
+      "predicted": 25.449576312868146,
+      "distance": 20.50696310125017,
+      "time": 23
+    },
+    {
+      "actual": 21,
+      "predicted": 24.13916497179668,
+      "distance": 10.704176056647595,
+      "time": 21
+    },
+    {
+      "actual": 16,
+      "predicted": 17.25659743320383,
+      "distance": 1.4898443645984067,
+      "time": 16
+    },
+    {
+      "actual": 40,
+      "predicted": 41.51316641103106,
+      "distance": 4.657159439886546,
+      "time": 40
+    },
+    {
+      "actual": 43,
+      "predicted": 48.76140002574933,
+      "distance": 10.86792365170518,
+      "time": 43
+    },
+    {
+      "actual": 12,
+      "predicted": 13.449009111888037,
+      "distance": 3.073547609022655,
+      "time": 12
+    },
+    {
+      "actual": 50,
+      "predicted": 45.29839980184211,
+      "distance": 20.84810280203364,
+      "time": 50
+    },
+    {
+      "actual": 14,
+      "predicted": 14.157459563924515,
+      "distance": 7.562990718347508,
+      "time": 14
+    },
+    {
+      "actual": 22,
+      "predicted": 25.5454354589125,
+      "distance": 9.179289366985605,
+      "time": 22
+    },
+    {
+      "actual": 38,
+      "predicted": 36.817369947433974,
+      "distance": 10.86792365170518,
+      "time": 38
+    },
+    {
+      "actual": 28,
+      "predicted": 21.876886668470295,
+      "distance": 5.860508028155483,
+      "time": 28
+    },
+    {
+      "actual": 22,
+      "predicted": 22.15013980068377,
+      "distance": 10.867491154243279,
+      "time": 22
+    },
+    {
+      "actual": 53,
+      "predicted": 48.19953314545556,
+      "distance": 16.384356975098516,
+      "time": 53
+    },
+    {
+      "actual": 18,
+      "predicted": 15.518389983977379,
+      "distance": 7.7617907471360565,
+      "time": 18
+    },
+    {
+      "actual": 17,
+      "predicted": 17.793753898113287,
+      "distance": 7.547368096188807,
+      "time": 17
+    },
+    {
+      "actual": 51,
+      "predicted": 43.26274558068729,
+      "distance": 4.527921532372036,
+      "time": 51
+    },
+    {
+      "actual": 37,
+      "predicted": 35.54815645900391,
+      "distance": 12.435022290478061,
+      "time": 37
+    },
+    {
+      "actual": 19,
+      "predicted": 19.148688846866822,
+      "distance": 5.958840177603699,
+      "time": 19
+    },
+    {
+      "actual": 38,
+      "predicted": 33.81205289404714,
+      "distance": 6.217698323238868,
+      "time": 38
+    },
+    {
+      "actual": 23,
+      "predicted": 25.846269591547838,
+      "distance": 3.116246295905923,
+      "time": 23
+    },
+    {
+      "actual": 19,
+      "predicted": 14.39597566348179,
+      "distance": 4.5906544651856676,
+      "time": 19
+    },
+    {
+      "actual": 22,
+      "predicted": 26.07321834092231,
+      "distance": 7.547368096188807,
+      "time": 22
+    },
+    {
+      "actual": 26,
+      "predicted": 28.268905608112064,
+      "distance": 9.074660207275132,
+      "time": 26
+    },
+    {
+      "actual": 26,
+      "predicted": 21.83673174153292,
+      "distance": 12.107347912185025,
+      "time": 26
+    },
+    {
+      "actual": 18,
+      "predicted": 19.558177309849032,
+      "distance": 20.179061197016708,
+      "time": 18
+    },
+    {
+      "actual": 15,
+      "predicted": 17.775479572023144,
+      "distance": 2.93026184820658,
+      "time": 15
+    },
+    {
+      "actual": 24,
+      "predicted": 24.48235653898619,
+      "distance": 7.762472576519166,
+      "time": 24
+    },
+    {
+      "actual": 36,
+      "predicted": 37.00833709022656,
+      "distance": 13.788301265200332,
+      "time": 36
+    },
+    {
+      "actual": 25,
+      "predicted": 22.994726161971922,
+      "distance": 14.044167080733091,
+      "time": 25
+    },
+    {
+      "actual": 26,
+      "predicted": 28.85149485571387,
+      "distance": 6.081100213373274,
+      "time": 26
+    },
+    {
+      "actual": 27,
+      "predicted": 26.50238479985114,
+      "distance": 7.646424664745851,
+      "time": 27
+    },
+    {
+      "actual": 26,
+      "predicted": 24.578802766116603,
+      "distance": 3.108929865385666,
+      "time": 26
+    },
+    {
+      "actual": 23,
+      "predicted": 23.686507497615718,
+      "distance": 9.326840686168874,
+      "time": 23
+    },
+    {
+      "actual": 17,
+      "predicted": 17.214249997597562,
+      "distance": 8.93818982257431,
+      "time": 17
+    },
+    {
+      "actual": 35,
+      "predicted": 42.16940598983244,
+      "distance": 11.936672194279772,
+      "time": 35
+    },
+    {
+      "actual": 33,
+      "predicted": 34.27271579158626,
+      "distance": 10.642303653494258,
+      "time": 33
+    },
+    {
+      "actual": 16,
+      "predicted": 17.700515581531274,
+      "distance": 4.537424377626163,
+      "time": 16
+    },
+    {
+      "actual": 44,
+      "predicted": 46.24966058311725,
+      "distance": 13.76834460349604,
+      "time": 44
+    },
+    {
+      "actual": 26,
+      "predicted": 27.138442261813847,
+      "distance": 5.992104991333009,
+      "time": 26
+    },
+    {
+      "actual": 24,
+      "predicted": 24.19920304468849,
+      "distance": 17.09882783311687,
+      "time": 24
+    },
+    {
+      "actual": 22,
+      "predicted": 26.173408237222414,
+      "distance": 4.674330462833213,
+      "time": 22
+    },
+    {
+      "actual": 25,
+      "predicted": 24.189243951278943,
+      "distance": 4.610620073503543,
+      "time": 25
+    },
+    {
+      "actual": 33,
+      "predicted": 32.75246560210583,
+      "distance": 2.9371421953270724,
+      "time": 33
+    },
+    {
+      "actual": 28,
+      "predicted": 27.586529560326802,
+      "distance": 8.942966661132823,
+      "time": 28
+    },
+    {
+      "actual": 15,
+      "predicted": 17.848041321753733,
+      "distance": 4.674158230768449,
+      "time": 15
+    },
+    {
+      "actual": 20,
+      "predicted": 22.70092242801372,
+      "distance": 3.105080473421362,
+      "time": 20
+    },
+    {
+      "actual": 18,
+      "predicted": 17.88091928894034,
+      "distance": 4.663779204253599,
+      "time": 18
+    },
+    {
+      "actual": 15,
+      "predicted": 22.438989701178333,
+      "distance": 12.417020993783334,
+      "time": 15
+    },
+    {
+      "actual": 10,
+      "predicted": 14.80228186540338,
+      "distance": 1.5524817816813086,
+      "time": 10
+    },
+    {
+      "actual": 40,
+      "predicted": 41.86428875431905,
+      "distance": 13.971900982101234,
+      "time": 40
+    },
+    {
+      "actual": 29,
+      "predicted": 28.66998801899114,
+      "distance": 4.579073754286391,
+      "time": 29
+    },
+    {
+      "actual": 22,
+      "predicted": 19.067562991407605,
+      "distance": 1.5581343865872719,
+      "time": 22
+    },
+    {
+      "actual": 17,
+      "predicted": 21.256436650846467,
+      "distance": 12.233752208089737,
+      "time": 17
+    },
+    {
+      "actual": 28,
+      "predicted": 27.645266917781534,
+      "distance": 12.293586668896374,
+      "time": 28
+    },
+    {
+      "actual": 19,
+      "predicted": 14.667677452686466,
+      "distance": 1.558078773415761,
+      "time": 19
+    },
+    {
+      "actual": 44,
+      "predicted": 40.703588237671084,
+      "distance": 8.988091104713973,
+      "time": 44
+    },
+    {
+      "actual": 25,
+      "predicted": 21.874394116145844,
+      "distance": 1.5296248676454012,
+      "time": 25
+    },
+    {
+      "actual": 33,
+      "predicted": 38.26631631202812,
+      "distance": 5.860508028155483,
+      "time": 33
+    },
+    {
+      "actual": 14,
+      "predicted": 13.2980222538811,
+      "distance": 7.7901696873107635,
+      "time": 14
+    },
+    {
+      "actual": 43,
+      "predicted": 41.85288267900315,
+      "distance": 20.205816431761217,
+      "time": 43
+    },
+    {
+      "actual": 35,
+      "predicted": 28.274397302718967,
+      "distance": 9.314875553894444,
+      "time": 35
+    },
+    {
+      "actual": 30,
+      "predicted": 26.096034550036766,
+      "distance": 9.122118139579197,
+      "time": 30
+    },
+    {
+      "actual": 21,
+      "predicted": 21.985851922888692,
+      "distance": 9.12105752015335,
+      "time": 21
+    },
+    {
+      "actual": 39,
+      "predicted": 34.975960300847625,
+      "distance": 10.868277831993675,
+      "time": 39
+    },
+    {
+      "actual": 33,
+      "predicted": 37.17508834524162,
+      "distance": 13.830035329340722,
+      "time": 33
+    },
+    {
+      "actual": 21,
+      "predicted": 25.336133023522308,
+      "distance": 3.027140400361554,
+      "time": 21
+    },
+    {
+      "actual": 11,
+      "predicted": 14.576729057327062,
+      "distance": 4.587767715856118,
+      "time": 11
+    },
+    {
+      "actual": 19,
+      "predicted": 18.15753462932773,
+      "distance": 4.46920963107772,
+      "time": 19
+    },
+    {
+      "actual": 49,
+      "predicted": 36.97424510012071,
+      "distance": 8.93818982257431,
+      "time": 49
+    },
+    {
+      "actual": 16,
+      "predicted": 17.951334916663114,
+      "distance": 8.93781859834867,
+      "time": 16
+    },
+    {
+      "actual": 28,
+      "predicted": 28.13328810138117,
+      "distance": 4.674339472898809,
+      "time": 28
+    },
+    {
+      "actual": 16,
+      "predicted": 18.159609221821214,
+      "distance": 9.326840686168874,
+      "time": 16
+    },
+    {
+      "actual": 45,
+      "predicted": 41.18270215192935,
+      "distance": 10.906004120262432,
+      "time": 45
+    },
+    {
+      "actual": 20,
+      "predicted": 24.58145810809083,
+      "distance": 13.972055324781298,
+      "time": 20
+    },
+    {
+      "actual": 37,
+      "predicted": 23.519851040890693,
+      "distance": 6.129158329449986,
+      "time": 37
+    },
+    {
+      "actual": 23,
+      "predicted": 25.020716439849814,
+      "distance": 4.6634451895649995,
+      "time": 23
+    },
+    {
+      "actual": 15,
+      "predicted": 19.787957039153078,
+      "distance": 1.4899894666160964,
+      "time": 15
+    },
+    {
+      "actual": 28,
+      "predicted": 20.17816454995251,
+      "distance": 7.76319427586366,
+      "time": 28
+    },
+    {
+      "actual": 12,
+      "predicted": 14.29482577884152,
+      "distance": 7.772820731670705,
+      "time": 12
+    },
+    {
+      "actual": 36,
+      "predicted": 42.46087105712641,
+      "distance": 10.757065525551635,
+      "time": 36
+    },
+    {
+      "actual": 22,
+      "predicted": 25.17286073761329,
+      "distance": 7.76319427586366,
+      "time": 22
+    },
+    {
+      "actual": 20,
+      "predicted": 22.500165045906787,
+      "distance": 10.602474039890291,
+      "time": 20
+    },
+    {
+      "actual": 31,
+      "predicted": 30.109712122538603,
+      "distance": 6.037449138753068,
+      "time": 31
+    },
+    {
+      "actual": 24,
+      "predicted": 20.70836666539414,
+      "distance": 6.2321588670417665,
+      "time": 24
+    },
+    {
+      "actual": 18,
+      "predicted": 13.972907996292877,
+      "distance": 4.610620073503543,
+      "time": 18
+    },
+    {
+      "actual": 15,
+      "predicted": 21.137930702139222,
+      "distance": 12.464386675638169,
+      "time": 15
+    },
+    {
+      "actual": 26,
+      "predicted": 19.05286345271542,
+      "distance": 1.4922312838970138,
+      "time": 26
+    },
+    {
+      "actual": 29,
+      "predicted": 23.936723103255538,
+      "distance": 11.983553010114987,
+      "time": 29
+    },
+    {
+      "actual": 16,
+      "predicted": 21.877589085262116,
+      "distance": 10.427223063096942,
+      "time": 16
+    },
+    {
+      "actual": 22,
+      "predicted": 21.877086849914715,
+      "distance": 7.6835674714112745,
+      "time": 22
+    },
+    {
+      "actual": 28,
+      "predicted": 28.868348641964392,
+      "distance": 8.81185170300062,
+      "time": 28
+    },
+    {
+      "actual": 20,
+      "predicted": 25.757842988149935,
+      "distance": 20.179061197016708,
+      "time": 20
+    },
+    {
+      "actual": 13,
+      "predicted": 13.806810004606032,
+      "distance": 8.938109725137222,
+      "time": 13
+    },
+    {
+      "actual": 39,
+      "predicted": 38.51592698838534,
+      "distance": 14.022315330053813,
+      "time": 39
+    },
+    {
+      "actual": 12,
+      "predicted": 13.726539259064518,
+      "distance": 13.770788604768338,
+      "time": 12
+    },
+    {
+      "actual": 16,
+      "predicted": 19.273672665855234,
+      "distance": 8.937892501355082,
+      "time": 16
+    },
+    {
+      "actual": 20,
+      "predicted": 24.053796108825967,
+      "distance": 13.682183746344752,
+      "time": 20
+    },
+    {
+      "actual": 19,
+      "predicted": 21.60774723790085,
+      "distance": 10.710918154184034,
+      "time": 19
+    },
+    {
+      "actual": 25,
+      "predicted": 28.05127434531085,
+      "distance": 5.958971651351942,
+      "time": 25
+    },
+    {
+      "actual": 13,
+      "predicted": 22.464152081244954,
+      "distance": 3.108929865385666,
+      "time": 13
+    },
+    {
+      "actual": 40,
+      "predicted": 42.1428042381207,
+      "distance": 11.719715613766514,
+      "time": 40
+    },
+    {
+      "actual": 17,
+      "predicted": 21.818636756917172,
+      "distance": 13.989269107310129,
+      "time": 17
+    },
+    {
+      "actual": 20,
+      "predicted": 26.1558102594829,
+      "distance": 4.610373813855795,
+      "time": 20
+    },
+    {
+      "actual": 13,
+      "predicted": 14.553438330353027,
+      "distance": 7.601005130199629,
+      "time": 13
+    },
+    {
+      "actual": 24,
+      "predicted": 24.010907090087652,
+      "distance": 4.657626346750425,
+      "time": 24
+    },
+    {
+      "actual": 18,
+      "predicted": 28.171579317808014,
+      "distance": 9.12105752015335,
+      "time": 18
+    },
+    {
+      "actual": 16,
+      "predicted": 22.574696864077488,
+      "distance": 3.1162528141358283,
+      "time": 16
+    },
+    {
+      "actual": 12,
+      "predicted": 15.468884161292559,
+      "distance": 3.108929865385666,
+      "time": 12
+    },
+    {
+      "actual": 23,
+      "predicted": 19.1604804210786,
+      "distance": 6.21042473656965,
+      "time": 23
+    },
+    {
+      "actual": 22,
+      "predicted": 21.566350302880675,
+      "distance": 10.724975577723574,
+      "time": 22
+    },
+    {
+      "actual": 36,
+      "predicted": 37.06546038498501,
+      "distance": 10.880665860526864,
+      "time": 36
+    },
+    {
+      "actual": 32,
+      "predicted": 30.182109331161165,
+      "distance": 4.494286130284878,
+      "time": 32
+    },
+    {
+      "actual": 39,
+      "predicted": 34.262531463696284,
+      "distance": 6.232480819776147,
+      "time": 39
+    },
+    {
+      "actual": 30,
+      "predicted": 26.194655218997852,
+      "distance": 9.314921636271176,
+      "time": 30
+    },
+    {
+      "actual": 10,
+      "predicted": 13.860616861572332,
+      "distance": 9.17557783083712,
+      "time": 10
+    },
+    {
+      "actual": 27,
+      "predicted": 25.082992880231288,
+      "distance": 1.552683458752018,
+      "time": 27
+    },
+    {
+      "actual": 24,
+      "predicted": 26.30349907393088,
+      "distance": 6.128812689703005,
+      "time": 24
+    },
+    {
+      "actual": 45,
+      "predicted": 42.24013371760892,
+      "distance": 8.93630976829728,
+      "time": 45
+    },
+    {
+      "actual": 39,
+      "predicted": 34.42478967330789,
+      "distance": 12.293586668896374,
+      "time": 39
+    },
+    {
+      "actual": 18,
+      "predicted": 19.721371250716786,
+      "distance": 6.217697742769633,
+      "time": 18
+    },
+    {
+      "actual": 17,
+      "predicted": 23.35230417566264,
+      "distance": 20.176736893651047,
+      "time": 17
+    },
+    {
+      "actual": 15,
+      "predicted": 16.414947116812392,
+      "distance": 12.080091361213432,
+      "time": 15
+    },
+    {
+      "actual": 21,
+      "predicted": 24.7957837930953,
+      "distance": 4.596884056118296,
+      "time": 21
+    },
+    {
+      "actual": 16,
+      "predicted": 16.955651399399393,
+      "distance": 1.5545533205363395,
+      "time": 16
+    },
+    {
+      "actual": 16,
+      "predicted": 26.275236648409606,
+      "distance": 4.610373813855795,
+      "time": 16
+    },
+    {
+      "actual": 11,
+      "predicted": 13.331874259901197,
+      "distance": 3.105053480029349,
+      "time": 11
+    },
+    {
+      "actual": 21,
+      "predicted": 23.610470207948,
+      "distance": 1.5581343865872719,
+      "time": 21
+    },
+    {
+      "actual": 48,
+      "predicted": 39.92917443944203,
+      "distance": 12.079413838659361,
+      "time": 48
+    },
+    {
+      "actual": 25,
+      "predicted": 25.02360954874796,
+      "distance": 1.5525842261405745,
+      "time": 25
+    },
+    {
+      "actual": 16,
+      "predicted": 22.512502981717084,
+      "distance": 16.82626489005295,
+      "time": 16
+    },
+    {
+      "actual": 30,
+      "predicted": 29.98009588393408,
+      "distance": 6.037449138753068,
+      "time": 30
+    },
+    {
+      "actual": 48,
+      "predicted": 46.58727354706488,
+      "distance": 12.075163883088413,
+      "time": 48
+    },
+    {
+      "actual": 25,
+      "predicted": 22.09111350508569,
+      "distance": 16.63689801869143,
+      "time": 25
+    },
+    {
+      "actual": 18,
+      "predicted": 25.38735123686299,
+      "distance": 16.83048454178069,
+      "time": 18
+    },
+    {
+      "actual": 16,
+      "predicted": 14.759952268877793,
+      "distance": 3.064013687699534,
+      "time": 16
+    },
+    {
+      "actual": 26,
+      "predicted": 25.254042382871337,
+      "distance": 9.075357037361771,
+      "time": 26
+    },
+    {
+      "actual": 17,
+      "predicted": 15.43502446629861,
+      "distance": 20.86365387963239,
+      "time": 17
+    },
+    {
+      "actual": 15,
+      "predicted": 17.267892545007314,
+      "distance": 1.510208007270681,
+      "time": 15
+    },
+    {
+      "actual": 23,
+      "predicted": 26.636722549906878,
+      "distance": 3.073547609022655,
+      "time": 23
+    },
+    {
+      "actual": 22,
+      "predicted": 19.314875639500432,
+      "distance": 1.554468107723355,
+      "time": 22
+    },
+    {
+      "actual": 11,
+      "predicted": 14.317583591661048,
+      "distance": 10.90639443900136,
+      "time": 11
+    },
+    {
+      "actual": 32,
+      "predicted": 32.6930505220353,
+      "distance": 9.193385738004888,
+      "time": 32
+    },
+    {
+      "actual": 13,
+      "predicted": 14.526759282487458,
+      "distance": 1.4899894666160964,
+      "time": 13
+    },
+    {
+      "actual": 31,
+      "predicted": 36.0792338811393,
+      "distance": 17.09754854330502,
+      "time": 31
+    },
+    {
+      "actual": 18,
+      "predicted": 17.91930073927251,
+      "distance": 9.314921636271176,
+      "time": 18
+    },
+    {
+      "actual": 28,
+      "predicted": 25.030144098026245,
+      "distance": 3.1092150341216933,
+      "time": 28
+    },
+    {
+      "actual": 22,
+      "predicted": 19.517838135561753,
+      "distance": 9.326629230589917,
+      "time": 22
+    },
+    {
+      "actual": 25,
+      "predicted": 21.812408981236405,
+      "distance": 12.464386675638169,
+      "time": 25
+    },
+    {
+      "actual": 29,
+      "predicted": 25.501523607958227,
+      "distance": 1.4899894666160964,
+      "time": 29
+    },
+    {
+      "actual": 27,
+      "predicted": 27.754413559842654,
+      "distance": 1.5323532524616483,
+      "time": 27
+    },
+    {
+      "actual": 46,
+      "predicted": 46.28422570420564,
+      "distance": 13.762116112315773,
+      "time": 46
+    },
+    {
+      "actual": 25,
+      "predicted": 24.467763835939856,
+      "distance": 12.42074577514667,
+      "time": 25
+    },
+    {
+      "actual": 24,
+      "predicted": 24.7576155696045,
+      "distance": 7.7904370325588665,
+      "time": 24
+    },
+    {
+      "actual": 33,
+      "predicted": 37.37386029514608,
+      "distance": 12.233752208089737,
+      "time": 33
+    },
+    {
+      "actual": 34,
+      "predicted": 31.86394347333837,
+      "distance": 13.97197018185856,
+      "time": 34
+    },
+    {
+      "actual": 21,
+      "predicted": 23.737572394769057,
+      "distance": 13.989269107310129,
+      "time": 21
+    },
+    {
+      "actual": 32,
+      "predicted": 29.23034171683765,
+      "distance": 6.054288185588789,
+      "time": 32
+    },
+    {
+      "actual": 10,
+      "predicted": 14.372627530876553,
+      "distance": 4.596446072050615,
+      "time": 10
+    },
+    {
+      "actual": 15,
+      "predicted": 21.930497152763767,
+      "distance": 19.661125327364633,
+      "time": 15
+    },
+    {
+      "actual": 45,
+      "predicted": 40.265618948969866,
+      "distance": 11.748020527547473,
+      "time": 45
+    },
+    {
+      "actual": 20,
+      "predicted": 24.781565762709224,
+      "distance": 5.962210921072818,
+      "time": 20
+    },
+    {
+      "actual": 38,
+      "predicted": 37.5190536462517,
+      "distance": 12.233752208089737,
+      "time": 38
+    },
+    {
+      "actual": 25,
+      "predicted": 24.45291629264201,
+      "distance": 6.2321588670417665,
+      "time": 25
+    },
+    {
+      "actual": 26,
+      "predicted": 23.31325841026678,
+      "distance": 1.5293108860546991,
+      "time": 26
+    },
+    {
+      "actual": 16,
+      "predicted": 17.74799016527708,
+      "distance": 7.772050279871419,
+      "time": 16
+    },
+    {
+      "actual": 14,
+      "predicted": 15.833020983347604,
+      "distance": 9.075357037361771,
+      "time": 14
+    },
+    {
+      "actual": 16,
+      "predicted": 21.46241999983572,
+      "distance": 12.483799457235795,
+      "time": 16
+    },
+    {
+      "actual": 33,
+      "predicted": 33.33070423262659,
+      "distance": 4.6575980282918135,
+      "time": 33
+    },
+    {
+      "actual": 17,
+      "predicted": 25.930273510575613,
+      "distance": 10.88126476137477,
+      "time": 17
+    },
+    {
+      "actual": 36,
+      "predicted": 41.99925841938379,
+      "distance": 16.853548184925515,
+      "time": 36
+    },
+    {
+      "actual": 18,
+      "predicted": 15.108330553254474,
+      "distance": 7.761496958336217,
+      "time": 18
+    },
+    {
+      "actual": 43,
+      "predicted": 48.83760302249423,
+      "distance": 10.88066687753199,
+      "time": 43
+    },
+    {
+      "actual": 18,
+      "predicted": 18.601388770594223,
+      "distance": 7.802561386719643,
+      "time": 18
+    },
+    {
+      "actual": 37,
+      "predicted": 40.43722984795935,
+      "distance": 10.906272435934945,
+      "time": 37
+    },
+    {
+      "actual": 24,
+      "predicted": 26.515137958271865,
+      "distance": 4.527921532372036,
+      "time": 24
+    },
+    {
+      "actual": 18,
+      "predicted": 20.088788950396562,
+      "distance": 2.996198385466775,
+      "time": 18
+    },
+    {
+      "actual": 19,
+      "predicted": 14.048425908593217,
+      "distance": 1.5298789045105683,
+      "time": 19
+    },
+    {
+      "actual": 46,
+      "predicted": 41.929255713737795,
+      "distance": 13.406494172143054,
+      "time": 46
+    },
+    {
+      "actual": 28,
+      "predicted": 21.9680424683683,
+      "distance": 8.988068614901948,
+      "time": 28
+    },
+    {
+      "actual": 29,
+      "predicted": 21.23222532248198,
+      "distance": 17.07674902111438,
+      "time": 29
+    },
+    {
+      "actual": 24,
+      "predicted": 22.83358814092344,
+      "distance": 20.254038012526944,
+      "time": 24
+    },
+    {
+      "actual": 27,
+      "predicted": 24.396344709796086,
+      "distance": 4.663351284380022,
+      "time": 27
+    },
+    {
+      "actual": 40,
+      "predicted": 37.709553581663705,
+      "distance": 10.58660989088847,
+      "time": 40
+    },
+    {
+      "actual": 11,
+      "predicted": 13.449661176330979,
+      "distance": 4.46920963107772,
+      "time": 11
+    },
+    {
+      "actual": 25,
+      "predicted": 24.122070686092805,
+      "distance": 4.5906544651856676,
+      "time": 25
+    },
+    {
+      "actual": 13,
+      "predicted": 16.768602996820693,
+      "distance": 6.050494378928664,
+      "time": 13
+    },
+    {
+      "actual": 37,
+      "predicted": 34.05068132787917,
+      "distance": 7.760948496282917,
+      "time": 37
+    },
+    {
+      "actual": 16,
+      "predicted": 14.488405682887938,
+      "distance": 8.79025941319976,
+      "time": 16
+    },
+    {
+      "actual": 49,
+      "predicted": 46.604722507564276,
+      "distance": 16.393834524897404,
+      "time": 49
+    },
+    {
+      "actual": 12,
+      "predicted": 14.032553223402655,
+      "distance": 8.937892501355082,
+      "time": 12
+    },
+    {
+      "actual": 12,
+      "predicted": 14.62916042554489,
+      "distance": 1.5545533205363395,
+      "time": 12
+    },
+    {
+      "actual": 17,
+      "predicted": 18.274887921991294,
+      "distance": 1.489778873078601,
+      "time": 17
+    },
+    {
+      "actual": 34,
+      "predicted": 27.684503273065403,
+      "distance": 12.464386675638169,
+      "time": 34
+    },
+    {
+      "actual": 32,
+      "predicted": 34.79747141619058,
+      "distance": 13.406524721046026,
+      "time": 32
+    },
+    {
+      "actual": 14,
+      "predicted": 15.84580993342674,
+      "distance": 4.537866710188842,
+      "time": 14
+    },
+    {
+      "actual": 44,
+      "predicted": 30.54103221288192,
+      "distance": 10.881746349953254,
+      "time": 44
+    },
+    {
+      "actual": 10,
+      "predicted": 14.709220702755152,
+      "distance": 1.5441391425361093,
+      "time": 10
+    },
+    {
+      "actual": 25,
+      "predicted": 23.72663549269581,
+      "distance": 4.663664671640895,
+      "time": 25
+    },
+    {
+      "actual": 33,
+      "predicted": 34.1180399446718,
+      "distance": 1.489778873078601,
+      "time": 33
+    },
+    {
+      "actual": 31,
+      "predicted": 29.01047918091553,
+      "distance": 4.6634451895649995,
+      "time": 31
+    },
+    {
+      "actual": 31,
+      "predicted": 29.123460547580915,
+      "distance": 4.596884056118296,
+      "time": 31
+    },
+    {
+      "actual": 19,
+      "predicted": 16.028457925348224,
+      "distance": 9.193385738004888,
+      "time": 19
+    },
+    {
+      "actual": 30,
+      "predicted": 28.10877324449159,
+      "distance": 12.293224905970497,
+      "time": 30
+    },
+    {
+      "actual": 53,
+      "predicted": 49.69446345735396,
+      "distance": 8.937892501355082,
+      "time": 53
+    },
+    {
+      "actual": 19,
+      "predicted": 16.51358830524411,
+      "distance": 19.76011881347655,
+      "time": 19
+    },
+    {
+      "actual": 38,
+      "predicted": 30.18299746529028,
+      "distance": 16.82626489005295,
+      "time": 38
+    },
+    {
+      "actual": 28,
+      "predicted": 20.47382263111737,
+      "distance": 17.076727797888843,
+      "time": 28
+    },
+    {
+      "actual": 30,
+      "predicted": 25.70920952039025,
+      "distance": 10.725057457902905,
+      "time": 30
+    },
+    {
+      "actual": 29,
+      "predicted": 25.708151630535493,
+      "distance": 10.880665860526864,
+      "time": 29
+    },
+    {
+      "actual": 38,
+      "predicted": 36.03876882525493,
+      "distance": 12.463958360133523,
+      "time": 38
+    },
+    {
+      "actual": 28,
+      "predicted": 30.137201221726862,
+      "distance": 9.32706870789486,
+      "time": 28
+    },
+    {
+      "actual": 10,
+      "predicted": 14.952306493146226,
+      "distance": 1.554468107723355,
+      "time": 10
+    },
+    {
+      "actual": 19,
+      "predicted": 15.77716639115422,
+      "distance": 6.217869277619281,
+      "time": 19
+    },
+    {
+      "actual": 41,
+      "predicted": 38.38939622576588,
+      "distance": 13.481380583251136,
+      "time": 41
+    },
+    {
+      "actual": 43,
+      "predicted": 39.388883209199946,
+      "distance": 12.10318308087596,
+      "time": 43
+    },
+    {
+      "actual": 26,
+      "predicted": 24.62934980569695,
+      "distance": 20.25381333519063,
+      "time": 26
+    },
+    {
+      "actual": 24,
+      "predicted": 19.31839305741028,
+      "distance": 1.552683458752018,
+      "time": 24
+    },
+    {
+      "actual": 42,
+      "predicted": 41.18872266054869,
+      "distance": 19.68835153042421,
+      "time": 42
+    },
+    {
+      "actual": 22,
+      "predicted": 18.833071856937234,
+      "distance": 1.5094838488147784,
+      "time": 22
+    },
+    {
+      "actual": 13,
+      "predicted": 18.396004682452567,
+      "distance": 7.6835674714112745,
+      "time": 13
+    },
+    {
+      "actual": 46,
+      "predicted": 45.38306949334587,
+      "distance": 20.28691013131393,
+      "time": 46
+    },
+    {
+      "actual": 27,
+      "predicted": 27.78272413420302,
+      "distance": 12.418497652873944,
+      "time": 27
+    },
+    {
+      "actual": 30,
+      "predicted": 27.77222538996895,
+      "distance": 20.25381333519063,
+      "time": 30
+    },
+    {
+      "actual": 15,
+      "predicted": 14.380978275792403,
+      "distance": 4.681603286363308,
+      "time": 15
+    },
+    {
+      "actual": 37,
+      "predicted": 34.622251208043565,
+      "distance": 16.721180377006664,
+      "time": 37
+    },
+    {
+      "actual": 37,
+      "predicted": 37.881912476800146,
+      "distance": 12.484608054426769,
+      "time": 37
+    },
+    {
+      "actual": 28,
+      "predicted": 24.917525953508267,
+      "distance": 17.07674902111438,
+      "time": 28
+    },
+    {
+      "actual": 22,
+      "predicted": 26.15921893908883,
+      "distance": 4.656655460103378,
+      "time": 22
+    },
+    {
+      "actual": 10,
+      "predicted": 14.498819188579866,
+      "distance": 7.762405018563121,
+      "time": 10
+    },
+    {
+      "actual": 30,
+      "predicted": 34.18211527528745,
+      "distance": 17.076727797888843,
+      "time": 30
+    },
+    {
+      "actual": 34,
+      "predicted": 28.613393056570136,
+      "distance": 9.220431430342908,
+      "time": 34
+    },
+    {
+      "actual": 40,
+      "predicted": 37.20806217639701,
+      "distance": 20.285419262435727,
+      "time": 40
+    },
+    {
+      "actual": 16,
+      "predicted": 21.34173293695658,
+      "distance": 20.852494750687356,
+      "time": 16
+    },
+    {
+      "actual": 25,
+      "predicted": 23.392952171957432,
+      "distance": 12.116912584755996,
+      "time": 25
+    },
+    {
+      "actual": 26,
+      "predicted": 26.74974676457492,
+      "distance": 1.5581343865872719,
+      "time": 26
+    },
+    {
+      "actual": 33,
+      "predicted": 28.9454501718332,
+      "distance": 6.116935770958927,
+      "time": 33
+    },
+    {
+      "actual": 21,
+      "predicted": 24.464511939231933,
+      "distance": 7.7901696873107635,
+      "time": 21
+    },
+    {
+      "actual": 25,
+      "predicted": 23.88137528362289,
+      "distance": 12.293586668896374,
+      "time": 25
+    },
+    {
+      "actual": 34,
+      "predicted": 36.62742376996312,
+      "distance": 1.5125257215191468,
+      "time": 34
+    },
+    {
+      "actual": 20,
+      "predicted": 24.721184772107193,
+      "distance": 3.104808041823046,
+      "time": 20
+    },
+    {
+      "actual": 28,
+      "predicted": 32.083885704027395,
+      "distance": 16.63497843138801,
+      "time": 28
+    },
+    {
+      "actual": 29,
+      "predicted": 21.48686865849975,
+      "distance": 12.255031272154593,
+      "time": 29
+    },
+    {
+      "actual": 17,
+      "predicted": 14.49432761027633,
+      "distance": 4.658015862621105,
+      "time": 17
+    },
+    {
+      "actual": 40,
+      "predicted": 38.57124601206051,
+      "distance": 10.868145927371407,
+      "time": 40
+    },
+    {
+      "actual": 22,
+      "predicted": 21.757392228775576,
+      "distance": 9.348461809460893,
+      "time": 22
+    },
+    {
+      "actual": 38,
+      "predicted": 30.763608449526213,
+      "distance": 17.07674902111438,
+      "time": 38
+    },
+    {
+      "actual": 20,
+      "predicted": 19.895090725295493,
+      "distance": 4.530423129981466,
+      "time": 20
+    },
+    {
+      "actual": 40,
+      "predicted": 39.97631310753757,
+      "distance": 17.077494801282747,
+      "time": 40
+    },
+    {
+      "actual": 32,
+      "predicted": 26.26011851673189,
+      "distance": 1.5527023030482423,
+      "time": 32
+    },
+    {
+      "actual": 30,
+      "predicted": 22.21973290225658,
+      "distance": 4.494172262233993,
+      "time": 30
+    },
+    {
+      "actual": 25,
+      "predicted": 39.131837479864444,
+      "distance": 9.363948243171052,
+      "time": 25
+    },
+    {
+      "actual": 29,
+      "predicted": 21.971369394559943,
+      "distance": 12.116912584755996,
+      "time": 29
+    },
+    {
+      "actual": 22,
+      "predicted": 25.98770689309832,
+      "distance": 13.762116112315773,
+      "time": 22
+    },
+    {
+      "actual": 44,
+      "predicted": 49.03200567298727,
+      "distance": 12.416888842520613,
+      "time": 44
+    },
+    {
+      "actual": 37,
+      "predicted": 33.73437663028286,
+      "distance": 7.7617907471360565,
+      "time": 37
+    },
+    {
+      "actual": 18,
+      "predicted": 17.556850292981363,
+      "distance": 6.2181616749438655,
+      "time": 18
+    },
+    {
+      "actual": 19,
+      "predicted": 14.665780646731434,
+      "distance": 1.4898443645984067,
+      "time": 19
+    },
+    {
+      "actual": 17,
+      "predicted": 22.5374708083544,
+      "distance": 10.707021253918148,
+      "time": 17
+    },
+    {
+      "actual": 50,
+      "predicted": 50.68585911891854,
+      "distance": 20.852542306145345,
+      "time": 50
+    },
+    {
+      "actual": 29,
+      "predicted": 26.435640678966312,
+      "distance": 4.470352908961842,
+      "time": 29
+    },
+    {
+      "actual": 18,
+      "predicted": 21.884612015067127,
+      "distance": 10.867315472600545,
+      "time": 18
+    },
+    {
+      "actual": 16,
+      "predicted": 17.643323909845478,
+      "distance": 4.5376538343740185,
+      "time": 16
+    },
+    {
+      "actual": 34,
+      "predicted": 28.030955342012103,
+      "distance": 6.217869277619281,
+      "time": 34
+    },
+    {
+      "actual": 26,
+      "predicted": 23.483417021004172,
+      "distance": 9.074390045596706,
+      "time": 26
+    },
+    {
+      "actual": 21,
+      "predicted": 25.298447003216925,
+      "distance": 4.657603902618498,
+      "time": 21
+    },
+    {
+      "actual": 37,
+      "predicted": 39.61878930051503,
+      "distance": 20.851800184798467,
+      "time": 37
+    },
+    {
+      "actual": 36,
+      "predicted": 34.81078528964164,
+      "distance": 10.867436275813922,
+      "time": 36
+    },
+    {
+      "actual": 27,
+      "predicted": 28.14486302689214,
+      "distance": 2.93043928492656,
+      "time": 27
+    },
+    {
+      "actual": 21,
+      "predicted": 21.681173693822643,
+      "distance": 3.1046906552877216,
+      "time": 21
+    },
+    {
+      "actual": 16,
+      "predicted": 21.312508196123925,
+      "distance": 3.073792114052848,
+      "time": 16
+    },
+    {
+      "actual": 19,
+      "predicted": 17.979989337232162,
+      "distance": 10.710918154184034,
+      "time": 19
+    },
+    {
+      "actual": 40,
+      "predicted": 36.491344998993014,
+      "distance": 12.416888842520613,
+      "time": 40
+    },
+    {
+      "actual": 25,
+      "predicted": 25.708357997039258,
+      "distance": 20.852494750687356,
+      "time": 25
+    },
+    {
+      "actual": 18,
+      "predicted": 16.16303665257017,
+      "distance": 1.5545838103708332,
+      "time": 18
+    },
+    {
+      "actual": 34,
+      "predicted": 37.227194615380554,
+      "distance": 13.76834460349604,
+      "time": 34
+    },
+    {
+      "actual": 16,
+      "predicted": 19.00935657858851,
+      "distance": 6.058857313368998,
+      "time": 16
+    },
+    {
+      "actual": 24,
+      "predicted": 22.492395528008547,
+      "distance": 13.972055324781298,
+      "time": 24
+    },
+    {
+      "actual": 22,
+      "predicted": 23.887832228024727,
+      "distance": 13.428747178317364,
+      "time": 22
+    },
+    {
+      "actual": 43,
+      "predicted": 37.92912817142658,
+      "distance": 16.393834524897404,
+      "time": 43
+    },
+    {
+      "actual": 41,
+      "predicted": 46.42097421644154,
+      "distance": 17.07681416221147,
+      "time": 41
+    },
+    {
+      "actual": 25,
+      "predicted": 39.86697097562483,
+      "distance": 9.363963381606204,
+      "time": 25
+    },
+    {
+      "actual": 40,
+      "predicted": 39.35039302266297,
+      "distance": 1.558078773415761,
+      "time": 40
+    },
+    {
+      "actual": 15,
+      "predicted": 21.883088179281362,
+      "distance": 13.428957904976691,
+      "time": 15
+    },
+    {
+      "actual": 16,
+      "predicted": 17.191094779094843,
+      "distance": 3.12132399419618,
+      "time": 16
+    },
+    {
+      "actual": 35,
+      "predicted": 31.275172547810275,
+      "distance": 20.205816431761217,
+      "time": 35
+    },
+    {
+      "actual": 25,
+      "predicted": 26.144816551508438,
+      "distance": 10.881746349953254,
+      "time": 25
+    },
+    {
+      "actual": 17,
+      "predicted": 15.29763550685728,
+      "distance": 1.5293108860546991,
+      "time": 17
+    },
+    {
+      "actual": 34,
+      "predicted": 35.282335661026906,
+      "distance": 13.582356254915991,
+      "time": 34
+    },
+    {
+      "actual": 25,
+      "predicted": 27.356450835071847,
+      "distance": 5.959275127209691,
+      "time": 25
+    },
+    {
+      "actual": 23,
+      "predicted": 21.283874406929055,
+      "distance": 16.903074240692447,
+      "time": 23
+    },
+    {
+      "actual": 16,
+      "predicted": 22.498611468706702,
+      "distance": 9.220385802742921,
+      "time": 16
+    },
+    {
+      "actual": 15,
+      "predicted": 26.159770585194206,
+      "distance": 4.528170834975484,
+      "time": 15
+    },
+    {
+      "actual": 31,
+      "predicted": 27.4170161957415,
+      "distance": 9.121531825074083,
+      "time": 31
+    },
+    {
+      "actual": 28,
+      "predicted": 22.701049086167057,
+      "distance": 17.137438383084362,
+      "time": 28
+    },
+    {
+      "actual": 17,
+      "predicted": 16.47594685989135,
+      "distance": 1.4687671954740407,
+      "time": 17
+    },
+    {
+      "actual": 29,
+      "predicted": 23.56594227539814,
+      "distance": 7.648332918879425,
+      "time": 29
+    },
+    {
+      "actual": 34,
+      "predicted": 38.867962326547506,
+      "distance": 6.23231198873087,
+      "time": 34
+    },
+    {
+      "actual": 25,
+      "predicted": 22.557664067579214,
+      "distance": 10.86508074568392,
+      "time": 25
+    },
+    {
+      "actual": 29,
+      "predicted": 22.859402399682796,
+      "distance": 17.076727797888843,
+      "time": 29
+    },
+    {
+      "actual": 29,
+      "predicted": 20.291537624565695,
+      "distance": 9.121886853286249,
+      "time": 29
+    },
+    {
+      "actual": 30,
+      "predicted": 36.01856950719294,
+      "distance": 4.46920963107772,
+      "time": 30
+    },
+    {
+      "actual": 20,
+      "predicted": 18.386015837482184,
+      "distance": 6.21015424114329,
+      "time": 20
+    },
+    {
+      "actual": 22,
+      "predicted": 19.204488324762455,
+      "distance": 4.46931819503161,
+      "time": 22
+    },
+    {
+      "actual": 39,
+      "predicted": 33.895407134485964,
+      "distance": 9.17557783083712,
+      "time": 39
+    },
+    {
+      "actual": 28,
+      "predicted": 28.890216449801084,
+      "distance": 7.564870359446057,
+      "time": 28
+    },
+    {
+      "actual": 39,
+      "predicted": 33.67450529158596,
+      "distance": 19.61867219484168,
+      "time": 39
+    },
+    {
+      "actual": 23,
+      "predicted": 25.000106657885816,
+      "distance": 16.83048454178069,
+      "time": 23
+    },
+    {
+      "actual": 17,
+      "predicted": 14.507928918255386,
+      "distance": 1.5322785859898411,
+      "time": 17
+    },
+    {
+      "actual": 19,
+      "predicted": 15.473174296049605,
+      "distance": 1.5293108860546991,
+      "time": 19
+    },
+    {
+      "actual": 30,
+      "predicted": 29.142764995452524,
+      "distance": 10.587830527962874,
+      "time": 30
+    },
+    {
+      "actual": 26,
+      "predicted": 24.527788261995898,
+      "distance": 1.5522351845661642,
+      "time": 26
+    },
+    {
+      "actual": 52,
+      "predicted": 45.386422348510585,
+      "distance": 12.293224905970497,
+      "time": 52
+    },
+    {
+      "actual": 14,
+      "predicted": 20.05102027560175,
+      "distance": 7.761496958336217,
+      "time": 14
+    },
+    {
+      "actual": 27,
+      "predicted": 26.165257000145516,
+      "distance": 7.803349312250281,
+      "time": 27
+    },
+    {
+      "actual": 16,
+      "predicted": 20.564163050657648,
+      "distance": 10.88126476137477,
+      "time": 16
+    },
+    {
+      "actual": 29,
+      "predicted": 29.00574278324857,
+      "distance": 8.93630976829728,
+      "time": 29
+    },
+    {
+      "actual": 52,
+      "predicted": 41.825333271598495,
+      "distance": 16.385068457950315,
+      "time": 52
+    },
+    {
+      "actual": 23,
+      "predicted": 19.500438529201304,
+      "distance": 6.210077589118398,
+      "time": 23
+    },
+    {
+      "actual": 12,
+      "predicted": 16.741611795288655,
+      "distance": 9.32706870789486,
+      "time": 12
+    },
+    {
+      "actual": 17,
+      "predicted": 17.446768516127033,
+      "distance": 4.561274298655883,
+      "time": 17
+    },
+    {
+      "actual": 33,
+      "predicted": 32.551870369419795,
+      "distance": 16.385752737242402,
+      "time": 33
+    },
+    {
+      "actual": 20,
+      "predicted": 19.51817966206129,
+      "distance": 3.02610037772109,
+      "time": 20
+    },
+    {
+      "actual": 15,
+      "predicted": 18.470050111630158,
+      "distance": 6.058857313368998,
+      "time": 15
+    },
+    {
+      "actual": 25,
+      "predicted": 21.14672998592484,
+      "distance": 1.5147894382457692,
+      "time": 25
+    },
+    {
+      "actual": 18,
+      "predicted": 16.442912179933646,
+      "distance": 16.820001996955664,
+      "time": 18
+    },
+    {
+      "actual": 19,
+      "predicted": 22.510996020336247,
+      "distance": 13.760899482273764,
+      "time": 19
+    },
+    {
+      "actual": 15,
+      "predicted": 17.384048813800984,
+      "distance": 7.683793394885424,
+      "time": 15
+    },
+    {
+      "actual": 14,
+      "predicted": 15.470296920345028,
+      "distance": 1.5094838488147784,
+      "time": 14
+    },
+    {
+      "actual": 33,
+      "predicted": 31.01272866958348,
+      "distance": 10.906272435934945,
+      "time": 33
+    },
+    {
+      "actual": 26,
+      "predicted": 25.877455714102588,
+      "distance": 10.80742558844203,
+      "time": 26
+    },
+    {
+      "actual": 13,
+      "predicted": 16.069657073995582,
+      "distance": 8.93781859834867,
+      "time": 13
+    },
+    {
+      "actual": 34,
+      "predicted": 27.683596951414252,
+      "distance": 7.684179217265483,
+      "time": 34
+    },
+    {
+      "actual": 24,
+      "predicted": 23.838127080866123,
+      "distance": 13.973056357051405,
+      "time": 24
+    },
+    {
+      "actual": 24,
+      "predicted": 23.774240528980407,
+      "distance": 12.420767547141752,
+      "time": 24
+    },
+    {
+      "actual": 46,
+      "predicted": 45.18053166078489,
+      "distance": 13.830035329340722,
+      "time": 46
+    },
+    {
+      "actual": 18,
+      "predicted": 14.479072699785197,
+      "distance": 4.537866710188842,
+      "time": 18
+    },
+    {
+      "actual": 22,
+      "predicted": 26.995183664622658,
+      "distance": 3.1092150341216933,
+      "time": 22
+    },
+    {
+      "actual": 38,
+      "predicted": 35.03216799787009,
+      "distance": 13.990211466141263,
+      "time": 38
+    },
+    {
+      "actual": 43,
+      "predicted": 42.523780402659476,
+      "distance": 19.913037050613386,
+      "time": 43
+    },
+    {
+      "actual": 28,
+      "predicted": 28.838805160628365,
+      "distance": 6.21042473656965,
+      "time": 28
+    },
+    {
+      "actual": 29,
+      "predicted": 28.30878565887466,
+      "distance": 7.564870359446057,
+      "time": 29
+    },
+    {
+      "actual": 12,
+      "predicted": 17.26987945703832,
+      "distance": 1.5581343865872719,
+      "time": 12
+    },
+    {
+      "actual": 30,
+      "predicted": 34.94018601693332,
+      "distance": 10.868277831993675,
+      "time": 30
+    },
+    {
+      "actual": 28,
+      "predicted": 24.738551177118428,
+      "distance": 9.220431430342908,
+      "time": 28
+    },
+    {
+      "actual": 31,
+      "predicted": 37.80900511441014,
+      "distance": 9.175139964864076,
+      "time": 31
+    },
+    {
+      "actual": 15,
+      "predicted": 17.859005564491582,
+      "distance": 6.118479631882836,
+      "time": 15
+    },
+    {
+      "actual": 17,
+      "predicted": 13.831279787610926,
+      "distance": 20.2538164918102,
+      "time": 17
+    },
+    {
+      "actual": 40,
+      "predicted": 34.233935458816816,
+      "distance": 12.463958360133523,
+      "time": 40
+    },
+    {
+      "actual": 20,
+      "predicted": 23.889541342176354,
+      "distance": 8.988091104713973,
+      "time": 20
+    },
+    {
+      "actual": 23,
+      "predicted": 19.682142031355745,
+      "distance": 6.2321588670417665,
+      "time": 23
+    },
+    {
+      "actual": 26,
+      "predicted": 25.702644793451284,
+      "distance": 9.314875553894444,
+      "time": 26
+    },
+    {
+      "actual": 30,
+      "predicted": 28.59250001165835,
+      "distance": 7.648568512573332,
+      "time": 30
+    },
+    {
+      "actual": 29,
+      "predicted": 29.584523679970825,
+      "distance": 4.610261126903539,
+      "time": 29
+    },
+    {
+      "actual": 26,
+      "predicted": 20.14733888736977,
+      "distance": 7.460840433074119,
+      "time": 26
+    },
+    {
+      "actual": 13,
+      "predicted": 15.154070806124773,
+      "distance": 3.087834684206022,
+      "time": 13
+    },
+    {
+      "actual": 30,
+      "predicted": 28.569365347172162,
+      "distance": 10.867436275813922,
+      "time": 30
+    },
+    {
+      "actual": 36,
+      "predicted": 38.12421544767958,
+      "distance": 6.217697742769633,
+      "time": 36
+    },
+    {
+      "actual": 17,
+      "predicted": 14.682722255446548,
+      "distance": 1.5125257215191468,
+      "time": 17
+    },
+    {
+      "actual": 39,
+      "predicted": 36.42589650928776,
+      "distance": 19.04320848074464,
+      "time": 39
+    },
+    {
+      "actual": 33,
+      "predicted": 35.344269600544834,
+      "distance": 5.8606188731825775,
+      "time": 33
+    },
+    {
+      "actual": 41,
+      "predicted": 32.4130662911663,
+      "distance": 20.178326453301313,
+      "time": 41
+    },
+    {
+      "actual": 26,
+      "predicted": 27.79472606460459,
+      "distance": 13.621568707173855,
+      "time": 26
+    },
+    {
+      "actual": 31,
+      "predicted": 35.502712675651544,
+      "distance": 13.97197018185856,
+      "time": 31
+    },
+    {
+      "actual": 38,
+      "predicted": 35.78877621399399,
+      "distance": 12.465216357113148,
+      "time": 38
+    },
+    {
+      "actual": 29,
+      "predicted": 27.61824434346934,
+      "distance": 4.469358226070059,
+      "time": 29
+    },
+    {
+      "actual": 21,
+      "predicted": 24.704768385805956,
+      "distance": 14.045476284029672,
+      "time": 21
+    },
+    {
+      "actual": 24,
+      "predicted": 26.093067101316294,
+      "distance": 1.5545107964629026,
+      "time": 24
+    },
+    {
+      "actual": 28,
+      "predicted": 24.96752472253244,
+      "distance": 10.880966396680028,
+      "time": 28
+    }
+  ],
+  "comparison": [
+    {
+      "name": "Median baseline",
+      "mae": 7.566801619433198,
+      "rmse": 9.400069433855547,
+      "r2": -0.0008948592417494794
+    },
+    {
+      "name": "Histogram gradient boosting",
+      "mae": 3.1420006553998694,
+      "rmse": 3.944212275693536,
+      "r2": 0.8237833679834186
+    },
+    {
+      "name": "Régression linéaire",
+      "mae": 4.823148373593135,
+      "rmse": 6.079943599465716,
+      "r2": 0.5812783306861182
+    },
+    {
+      "name": "Forêt aléatoire",
+      "mae": 3.1702795318086046,
+      "rmse": 3.9931594702654962,
+      "r2": 0.819382575789663
+    }
+  ],
+  "cleaning": {
+    "Lignes initiales": 45593,
+    "Doublons supprimés": 0,
+    "Durées invalides exclues": 0,
+    "Coordonnées invalides ou hors zone exclues": 4071,
+    "Distances hors intervalle exclues": 0,
+    "Identités livreur manquantes exclues": 0,
+    "Lignes retenues": 41522
+  },
+  "split_method": "Séparation par identifiant de livreur : environ 80 % pour l’entraînement et 20 % pour le test, graine 42. Aucun livreur ne figure dans les deux ensembles. Les identifiants, la date et l’heure de collecte ne sont pas des variables prédictives."
+}

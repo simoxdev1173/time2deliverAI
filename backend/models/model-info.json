@@ -1,0 +1,122 @@
+{
+  "available": true,
+  "model_id": "726c0c2c7e13",
+  "trained_at": "2026-11-03T10:53:07.256466+00:00",
+  "rows": 41522,
+  "test_rows": 8151,
+  "metrics": {
+    "mae": 3.1420006553998694,
+    "rmse": 3.944212275693536,
+    "r2": 0.8237833679834186
+  },
+  "categories": {
+    "weather": [
+      "Cloudy",
+      "Fog",
+      "Sandstorms",
+      "Stormy",
+      "Sunny",
+      "Windy"
+    ],
+    "traffic": [
+      "High",
+      "Jam",
+      "Low",
+      "Medium"
+    ],
+    "vehicle": [
+      "bicycle",
+      "electric_scooter",
+      "motorcycle",
+      "scooter"
+    ],
+    "festival": [
+      "No",
+      "Yes"
+    ],
+    "city": [
+      "Metropolitan",
+      "Semi-Urban",
+      "Urban"
+    ],
+    "order_type": [
+      "Buffet",
+      "Drinks",
+      "Meal",
+      "Snack"
+    ]
+  },
+  "ranges": {
+    "distance_km": {
+      "min": 1.4650694288682353,
+      "max": 20.96951834437969
+    },
+    "order_hour": {
+      "min": 0.0,
+      "max": 23.916666666666668
+    },
+    "age": {
+      "min": 20.0,
+      "max": 50.0
+    },
+    "ratings": {
+      "min": 1.0,
+      "max": 5.0
+    },
+    "vehicle_condition": {
+      "min": 0.0,
+      "max": 3.0
+    },
+    "multiple_deliveries": {
+      "min": 0.0,
+      "max": 3.0
+    }
+  },
+  "features": [
+    "distance_km",
+    "order_hour",
+    "age",
+    "ratings",
+    "vehicle_condition",
+    "multiple_deliveries",
+    "weather",
+    "traffic",
+    "vehicle",
+    "festival",
+    "city",
+    "order_type"
+  ],
+  "sklearn_version": "1.7.2",
+  "source_sha256": "d293b6fc7157aef30fb34301216a3432ec895d407ce2ea9edddf942b416cdde1",
+  "source": "https://www.kaggle.com/datasets/gauravmalik26/food-delivery-dataset",
+  "random_seed": 42,
+  "model_name": "Histogram gradient boosting",
+  "fit_rows": 41522,
+  "validation_comparison": [
+    {
+      "name": "Median baseline",
+      "mae": 7.49608955681644,
+      "rmse": 9.316200748208637,
+      "r2": -0.0023828552500042566
+    },
+    {
+      "name": "Histogram gradient boosting",
+      "mae": 3.101590025633183,
+      "rmse": 3.850302356138193,
+      "r2": 0.8287834966388908
+    },
+    {
+      "name": "Régression linéaire",
+      "mae": 4.7577896268373365,
+      "rmse": 5.960930876328242,
+      "r2": 0.58962194877226
+    },
+    {
+      "name": "Forêt aléatoire",
+      "mae": 3.1656781603121438,
+      "rmse": 3.9606490407846264,
+      "r2": 0.8188290028911956
+    }
+  ],
+  "evaluation_note": "Metrics are from untouched courier-group holdout; deployed pipeline refitted on all cleaned labeled rows."
+}
