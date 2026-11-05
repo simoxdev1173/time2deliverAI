@@ -4,7 +4,6 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ArrowRight, CircleAlert, LoaderCircle, RotateCcw } from 'lucide-react';
 import { number, translate } from '@/lib/labels';
 import { ChoiceSelect } from '@/components/choice-select';
-import { useModelInfo } from '@/components/status';
 import { RouteMap } from '@/components/route-map';
 import { RoutePicker } from '@/components/route-picker';
 import { distanceKm, type DeliveryRoute } from '@/lib/geo';
@@ -55,7 +54,6 @@ const options: Record<string, string[]> = {
 type Result = { prediction_minutes: number; model_id: string; warning?: string };
 
 export function PredictionForm() {
-  const modelInfo = useModelInfo();
   const [input, setInput] = useState<Inputs>(defaults);
   const [route, setRoute] = useState<DeliveryRoute | null>(null);
   const [departureDate, setDepartureDate] = useState('');
@@ -317,7 +315,6 @@ export function PredictionForm() {
         <div className="result-panel" aria-live="polite" aria-busy={loading}>
           <div className="result-topline">
             <div>
-              <span className="eyebrow">FEUILLE DE ROUTE</span>
               <h2>Votre estimation</h2>
             </div>
           </div>
@@ -416,37 +413,7 @@ export function PredictionForm() {
               <dd>{translate(input.vehicle)}</dd>
             </div>
           </dl>
-          <div className="journey-caption" aria-label="Du restaurant à votre destination">
-            <span>
-              <b>A</b>
-              Restaurant
-            </span>
-            <div className="journey-line">
-              <span />
-            </div>
-            <span>
-              <b>B</b>
-              Destination
-            </span>
-          </div>
         </div>
-        {modelInfo?.available && modelInfo.metrics && (
-          <div className="model-summary">
-            <span className="model-summary-title">Repères de fiabilité</span>
-            <div>
-              <p>
-                <strong>
-                  {number(modelInfo.metrics.mae)} <small>min</small>
-                </strong>
-                <span>Écart moyen observé sur le test</span>
-              </p>
-              <p>
-                <strong>{modelInfo.rows?.toLocaleString('fr-FR')}</strong>
-                <span>Livraisons analysées</span>
-              </p>
-            </div>
-          </div>
-        )}
       </aside>
     </div>
   );

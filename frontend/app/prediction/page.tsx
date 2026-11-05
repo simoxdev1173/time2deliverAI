@@ -14,7 +14,6 @@ export default function Page() {
           sizes="(max-width: 1100px) 100vw, 1040px"
         />
         <div className="banner-copy">
-          <span className="eyebrow">PLANIFIER. LIVRER. ANTICIPER.</span>
           <h1>
             Prenez une longueur <span>d’avance.</span>
           </h1>

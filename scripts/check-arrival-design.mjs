@@ -26,20 +26,22 @@ try {
     }),
   );
   await page.goto('http://127.0.0.1:3000/prediction');
-  await page.locator('.model-summary').waitFor();
+  await page.locator('.result-topline').waitFor();
+  assert.equal(await page.locator('.model-summary,.journey-caption').count(), 0);
   assert.equal(
-    await page.locator('.model-summary svg,.choice-icon,.privacy-note,.result-clock').count(),
+    await page.locator('.choice-icon,.privacy-note,.result-clock').count(),
     0,
   );
   assert.equal(
     await page.getByText('Aucun nom ni adresse personnelle demandé.', { exact: true }).count(),
     0,
   );
-  await page.getByLabel('Date de départ', { exact: true }).fill('2026-12-31');
   await page.getByRole('combobox', { name: 'Heures', exact: true }).click();
   await page.getByRole('option', { name: '23', exact: true }).click();
   await page.getByRole('combobox', { name: 'Minutes', exact: true }).click();
   await page.getByRole('option', { name: '59', exact: true }).click();
+  // Opening the client-side select first also confirms hydration before filling the native input.
+  await page.getByLabel('Date de départ', { exact: true }).fill('2026-12-31');
   const responsePromise = page.waitForResponse((r) => r.url().endsWith('/api/predict'));
   await page.locator('button[type="submit"]').click();
   const response = await responsePromise;

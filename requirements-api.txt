@@ -1,0 +1,8 @@
+# Inference only. Match the local trained model's scikit-learn version.
+numpy==2.4.6
+pandas==2.3.2
+scikit-learn==1.7.2
+joblib==1.6.0
+fastapi==0.116.1
+pydantic==2.14.2
+uvicorn==0.54.0

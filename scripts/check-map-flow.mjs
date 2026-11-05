@@ -33,7 +33,7 @@ try {
     assert.ok(Math.abs(a.height - b.height) < 2, `Columns equal: ${a.height}, ${b.height}`);
     assert.ok(Math.abs(a.y - b.y) < 2);
   }
-  await page.locator('.model-summary').waitFor();
+  await page.locator('.result-topline').waitFor();
   await equalColumns();
   await page.getByRole('button', { name: 'Choisir le départ et l’arrivée', exact: true }).click();
   const dialog = page.getByRole('dialog');
