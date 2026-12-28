@@ -1,30 +1,41 @@
-# DeliveryIQ
+# Time2Deliver AI
 
-Delivery-time prediction with scikit-learn, FastAPI and Next.js. The frontend calls the trained model through `/api/predict`; there is no fixed demo result.
+Delivery-time prediction with scikit-learn, FastAPI and TanStack Start (React/Vite).
+The redesigned frontend calls the trained model through server functions; predictions are never replaced with demo values.
+
+## Deploy the redesigned frontend to Vercel
+
+The old project used Next.js. The redesign uses TanStack Start, so a Next.js framework preset causes `NEXT_NO_VERSION`.
+
+In Vercel Project Settings, set **Root Directory** to `frontend`. The checked-in `frontend/vercel.json` selects **TanStack Start**, installs with `npm ci`, and builds with `npm run build`. Clear any old Next.js output-directory override (such as `.next`). Nitro generates the Vercel functions and static assets in `.vercel/output`.
+
+Set the server-side environment variable `DELIVERYIQ_API_URL` to your FastAPI service for both Preview and Production. The current default is `https://time2deliverai.onrender.com`. Do not prefix this variable with `VITE_`. Redeploy after pushing these changes or updating settings. No Next.js dependency is needed.
+
+The Python API remains a separate service. Its health endpoint must report `model_available: true`; the frontend uses `/predict` and `/analytics`. A sleeping service can take up to a minute to wake. API errors produce an error/retry screen, never a fabricated prediction.
 
 ## Run locally
 
-From the project root, use two PowerShell terminals:
+```powershell
+npm.cmd ci --prefix frontend
+npm.cmd run dev
+```
+
+Open the URL Vite prints. Routes are `/` (planning), `/resultat` (estimation), and `/analyses` (model analytics).
+
+By default, local development uses the deployed API. To use a local model instead, install the Python dependencies in a virtual environment, then run in separate PowerShell terminals:
 
 ```powershell
 .venv/Scripts/python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8001
 ```
 
 ```powershell
+$env:DELIVERYIQ_API_URL = "http://127.0.0.1:8001"
 npm.cmd run dev
 ```
 
-Open http://127.0.0.1:3000/prediction. API documentation: http://127.0.0.1:8001/docs. The server-side `BACKEND_URL` setting defaults to http://127.0.0.1:8001.
+Select restaurant A and customer B on the map, or enter a distance manually. The model uses straight-line Haversine distance, weather, traffic, vehicle, departure hour and courier details. OpenStreetMap tiles require Internet access. The form is kept in session storage for the current tab.
 
-The map picker lets you choose restaurant A and destination B, drag/zoom, swap endpoints, or enter coordinates. The result keeps the same points and connecting line. Haversine distance feeds the trained model; the line represents straight-line distance, not a routed driving path. Manual distance entry remains available and clears any mapped route. Desktop columns stretch to equal height and stack on mobile.
-
-The location menu contains Casablanca and Rabat only, with Casablanca as the default. Street-map imagery uses the FOSSGIS/OpenStreetMap DE style, which supports Latin-script names and transliteration, with labeled roads at zoom 15. It requires Internet access. The current environment could not load live tiles; the UI reports missing imagery and coordinate entry remains available. Set `NEXT_PUBLIC_MAP_TILE_TEMPLATE` to a compatible Web Mercator tile URL containing `{z}`, `{x}`, and `{y}` if needed. Update provider attribution when switching services. Visible tiles only are loaded and browser caching is preserved. The public tile service supports this small local prototype; review the provider's usage terms before commercial or high-traffic deployment.
-
-An optional departure date displays the estimated arrival date and time. Arrival calculation interprets the selected date/time in `Africa/Casablanca`, independently of the browser timezone, and adds the real model prediction. Calendar rollover and Morocco's Ramadan offset are handled. The date is used for arrival display, not sent as an untrained feature to the ML model. Changing the departure clears the previous estimate. Run `node scripts/check-arrival-design.mjs` for arrival, timezone and UI checks.
-
-`node scripts/check-map-flow.mjs` verifies geometry, equal heights, endpoint selection, the real prediction payload, persistent result markers, manual entry, and mobile/keyboard flow using intercepted test tiles. `node scripts/check-map-tiles.mjs` separately checks real external imagery and fails if it cannot load.
-
-For a fresh installation: create `.venv`, install `requirements.txt`, and run `npm.cmd ci --prefix frontend`.
+Departure time is interpreted as Morocco wall-clock time; the result adds the predicted duration and indicates a next-day arrival. The redesigned form accepts a time, not a departure date. The displayed range uses the model's average holdout error, not a calibrated confidence interval. Predictions are trained on Indian delivery data; accuracy in Morocco has not been validated.
 
 ## Train and generate submission
 
@@ -54,10 +65,12 @@ Artifacts in `backend/models/`: fitted `delivery_model.joblib`, `model-info.json
 ## Verification
 
 ```powershell
-.venv/Scripts/python.exe -m unittest backend.test_pipeline
 npm.cmd run typecheck
-node scripts/check-live-model.mjs
+npm.cmd test
+npm.cmd run build
+npm.cmd run test:deployment
 ```
 
-The live browser check requires the two servers and installed Microsoft Edge (override with `BROWSER_CHANNEL`). It compares the displayed result with the actual API response and verifies reset and API failure handling.
-"# time2deliverAI" 
+`test:deployment` requires a completed build and network access (or a running local API via `DELIVERYIQ_API_URL`). It calls the generated Vercel handler and checks planning, empty/invalid results, live model estimates, arrival display and analytics. Unit tests cover form-to-API payload mapping, timeout/error handling, invalid model responses and explanation failures. These checks do not replace a visual browser review.
+
+Backend training tests remain available with `.venv/Scripts/python.exe -m unittest backend.test_pipeline`. Older browser scripts in `scripts/` target the previous Next.js UI and are not the redesign verification suite.

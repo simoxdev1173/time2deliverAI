@@ -5,8 +5,10 @@
     "dev": "npm --prefix frontend run dev",
     "build": "npm --prefix frontend run build",
     "typecheck": "npm --prefix frontend run typecheck",
+    "test": "npm --prefix frontend test",
+    "test:deployment": "node scripts/check-redesign-model.mjs",
     "test:e2e": "node scripts/browser-check.mjs",
     "test:model-ui": "node scripts/model-browser-check.mjs",
-    "format": "node frontend/node_modules/prettier/bin/prettier.cjs --write frontend/app frontend/components frontend/features frontend/lib frontend/next.config.ts scripts/*.mjs"
+    "format": "npm --prefix frontend run format"
   }
 }
