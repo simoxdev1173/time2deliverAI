@@ -84,12 +84,16 @@ function toPayload(s: Scenario) {
   };
 }
 
-export async function predict(scenario: Scenario): Promise<PredictResult> {
-  const res = await callApi("/predict", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(toPayload(scenario)),
-  });
+export async function predict(scenario: Scenario, timeoutMs = 75000): Promise<PredictResult> {
+  const res = await callApi(
+    "/predict",
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(toPayload(scenario)),
+    },
+    timeoutMs,
+  );
   if (!res.ok) return res;
   const parsed = PredictionSchema.safeParse(res.json);
   if (!parsed.success) return { ok: false, reason: "error" };
@@ -101,13 +105,19 @@ export async function predict(scenario: Scenario): Promise<PredictResult> {
   };
 }
 
-/** The estimate plus its explanation, obtained by asking the model about nearby scenarios. */
+/** The main result must not wait for optional explanation requests. */
 export async function estimate(scenario: Scenario): Promise<EstimateResult> {
   const main = await predict(scenario);
+  return main.ok ? { ...main, breakdown: null } : main;
+}
+
+/** Requested separately, only when the user opens the explanation. */
+export async function explain(scenario: Scenario): Promise<EstimateResult> {
+  const main = await predict(scenario, 8000);
   if (!main.ok) return main;
 
   const minutesOf = async (variant: Scenario): Promise<number> => {
-    const r = await predict(variant);
+    const r = await predict(variant, 8000);
     if (!r.ok) throw new Error(r.reason);
     return r.minutes;
   };

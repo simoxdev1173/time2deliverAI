@@ -2,7 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
 import { API_LIMITS, TRAFFICS, VEHICLES, WEATHERS } from "./deliveryiq";
-import { analytics, estimate, modelStatus, predict } from "./deliveryiq.server";
+import { analytics, estimate, explain, modelStatus, predict } from "./deliveryiq.server";
 
 const ScenarioSchema = z.object({
   distanceKm: z.number().min(API_LIMITS.distance.min).max(API_LIMITS.distance.max),
@@ -17,10 +17,14 @@ const ScenarioSchema = z.object({
   festival: z.boolean(),
 });
 
-/** Estimate with its "Pourquoi ce temps ?" breakdown. */
+/** Fast estimate; optional explanation is a separate request. */
 export const getEstimate = createServerFn({ method: "POST" })
   .inputValidator((d) => ScenarioSchema.parse(d))
   .handler(async ({ data }) => estimate(data));
+
+export const getExplanation = createServerFn({ method: "POST" })
+  .inputValidator((d) => ScenarioSchema.parse(d))
+  .handler(async ({ data }) => explain(data));
 
 /** A single prediction, used to compare another scenario. */
 export const getPrediction = createServerFn({ method: "POST" })

@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { DEFAULT_COURIER, type Scenario } from "../lib/deliveryiq";
-import { estimate, modelStatus, predict } from "../lib/deliveryiq.server";
+import { estimate, explain, modelStatus, predict } from "../lib/deliveryiq.server";
 
 const scenario: Scenario = {
   distanceKm: 6.2,
@@ -75,7 +75,7 @@ describe("model API integration", () => {
     expect(await predict(scenario)).toEqual({ ok: false, reason: "error" });
   });
 
-  it("preserves the real prediction if explanation requests fail", async () => {
+  it("returns the estimate after exactly one API request", async () => {
     fetchMock.mockResolvedValueOnce(reply({ prediction_minutes: 18, model_id: "trained-model" }));
     fetchMock.mockResolvedValue(reply({}, 503));
     expect(await estimate(scenario)).toEqual({
@@ -85,6 +85,14 @@ describe("model API integration", () => {
       warning: null,
       breakdown: null,
     });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("preserves the prediction if optional explanation requests fail", async () => {
+    fetchMock.mockResolvedValueOnce(reply({ prediction_minutes: 18, model_id: "trained-model" }));
+    fetchMock.mockResolvedValue(reply({}, 503));
+    expect(await explain(scenario)).toMatchObject({ ok: true, minutes: 18, breakdown: null });
+    expect(fetchMock).toHaveBeenCalledTimes(10);
   });
 
   it("reports a connected model only when it is loaded", async () => {

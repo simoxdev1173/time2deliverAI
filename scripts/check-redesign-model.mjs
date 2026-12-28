@@ -38,7 +38,10 @@ async function page(path) {
 assert.match(await page('/'), /Estimer le temps/);
 assert.match(await page('/resultat'), /Pas encore d&#x27;estimation|Pas encore d'estimation/);
 assert.match(await page('/resultat?d=51'), /Ces valeurs ne passent pas/);
+const started = performance.now();
 const result = await page('/resultat?d=6.2&w=Sunny&t=Medium&v=scooter&h=12%3A30');
+console.log(`Result page rendered in ${Math.round(performance.now() - started)} ms`);
+assert.match(result, /Voir les facteurs/);
 assert.ok(
   result.includes(`data-testid="minutes">${Math.round(prediction.prediction_minutes)}</span>`),
   'SSR result must match the live model',

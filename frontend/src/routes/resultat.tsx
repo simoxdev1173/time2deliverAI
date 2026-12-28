@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import type { ReactNode } from "react";
-import { queryOptions, useMutation, useSuspenseQuery } from "@tanstack/react-query";
+import { queryOptions, useMutation, useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { Link, createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { ArrowRight, ChevronLeft, Clock, TriangleAlert } from "lucide-react";
@@ -47,7 +47,7 @@ import {
   type Vehicle,
   type Weather,
 } from "@/lib/deliveryiq";
-import { getEstimate, getPrediction } from "@/lib/deliveryiq.functions";
+import { getEstimate, getExplanation, getPrediction } from "@/lib/deliveryiq.functions";
 import { cn } from "@/lib/utils";
 
 type ResultSearch = {
@@ -193,7 +193,8 @@ function Calculating() {
         <Mascot className="animate-ride w-44" />
         <p className="mt-6 text-[24px] leading-7 font-black">Le modèle calcule…</p>
         <p className="mt-2 max-w-xs text-[15px] text-muted-foreground">
-          Il compare ta livraison à des milliers d'autres. S'il dormait, il lui faut jusqu'à une minute pour se réveiller.
+          Il compare ta livraison à des milliers d'autres. S'il dormait, il lui faut jusqu'à une
+          minute pour se réveiller.
         </p>
       </div>
     </Frame>
@@ -299,6 +300,62 @@ function ResultPage() {
   );
 }
 
+function Explanation({ scenario, modelId }: { scenario: Scenario; modelId: string }) {
+  const [requested, setRequested] = useState(false);
+  const explanation = useQuery({
+    queryKey: ["explanation", scenario, modelId],
+    queryFn: () => getExplanation({ data: scenario }),
+    enabled: requested,
+    staleTime: 5 * 60_000,
+    retry: false,
+    refetchOnWindowFocus: false,
+  });
+  const data = explanation.data;
+  const factors = data?.ok && data.modelId === modelId ? data.breakdown : null;
+
+  return (
+    <div className="chunk px-5 pt-4 pb-3">
+      <h2 className="mb-1 text-[18px] font-black">Pourquoi ce temps ?</h2>
+      {factors ? (
+        <>
+          <ul>
+            {factors.map((f) => (
+              <FactorRow key={f.key} factor={f} scenario={scenario} />
+            ))}
+          </ul>
+          <p className="border-t-2 border-line pt-3 pb-1 text-[12.5px] leading-[18px] text-muted-foreground">
+            Écart calculé en reposant la question au modèle : par rapport à une météo et un trafic
+            moyens, et à un trajet de {REFERENCE_DISTANCE_KM} km
+            {factors.some((f) => f.key === "courier") ? ", avec un livreur type" : ""}.
+          </p>
+        </>
+      ) : (
+        <>
+          <p role="status" className="py-3 text-[14px] leading-5 text-muted-foreground">
+            {explanation.isFetching
+              ? "Calcul des facteurs… Ton estimation est déjà prête."
+              : requested
+                ? "Le détail est indisponible pour le moment. Ton estimation reste valable."
+                : "Découvre comment le trafic, la météo et la distance influencent ce temps."}
+          </p>
+          <button
+            type="button"
+            className="focus-ring rounded-lg py-2 text-[14px] font-black text-sky-ink disabled:opacity-50"
+            disabled={explanation.isFetching}
+            onClick={() => (requested ? void explanation.refetch() : setRequested(true))}
+          >
+            {explanation.isFetching
+              ? "Calcul en cours…"
+              : requested
+                ? "Réessayer le détail"
+                : "Voir les facteurs"}
+          </button>
+        </>
+      )}
+    </div>
+  );
+}
+
 function Result({ scenario, city }: { scenario: Scenario; city: CityName }) {
   const query = useSuspenseQuery(estimateQuery(scenario));
   const navigate = useNavigate();
@@ -383,32 +440,8 @@ function Result({ scenario, city }: { scenario: Scenario; city: CityName }) {
           </div>
         )}
 
-        <div className="chunk px-5 pt-4 pb-3">
-          <h2 className="mb-1 text-[18px] font-black">Pourquoi ce temps ?</h2>
-          {result.breakdown ? (
-            <>
-              <ul>
-                {result.breakdown.map((f) => (
-                  <FactorRow key={f.key} factor={f} scenario={scenario} />
-                ))}
-              </ul>
-              <p className="border-t-2 border-line pt-3 pb-1 text-[12.5px] leading-[18px] text-muted-foreground">
-                Écart calculé en reposant la question au modèle : par rapport à une météo et un
-                trafic moyens, et à un trajet de {REFERENCE_DISTANCE_KM} km
-                {result.breakdown.some((f) => f.key === "courier") ? ", avec un livreur type" : ""}.
-              </p>
-            </>
-          ) : (
-            <p className="py-3 text-[14px] leading-5 text-muted-foreground">
-              Le détail n'a pas pu être calculé cette fois. L'estimation, elle, vient bien du
-              modèle.
-            </p>
-          )}
-        </div>
+        <Explanation key={JSON.stringify(scenario)} scenario={scenario} modelId={result.modelId} />
 
-        <p className="px-2 text-center text-[12.5px] leading-snug text-muted-foreground">
-          Modèle entraîné sur des livraisons en Inde — précision non vérifiée au Maroc
-        </p>
       </section>
 
       <div className="flex flex-col gap-3 pt-1 lg:col-start-1 lg:row-start-2">
@@ -510,9 +543,7 @@ function CompareSheet({
   if (draft.weather !== scenario.weather)
     changes.push(`${WEATHER_LABELS[scenario.weather]} → ${WEATHER_LABELS[draft.weather]}`);
   if (draft.traffic !== scenario.traffic)
-    changes.push(
-      `${TRAFFIC_PHRASES[scenario.traffic]} → ${TRAFFIC_PHRASES[draft.traffic]}`,
-    );
+    changes.push(`${TRAFFIC_PHRASES[scenario.traffic]} → ${TRAFFIC_PHRASES[draft.traffic]}`);
   if (draft.vehicle !== scenario.vehicle)
     changes.push(`${VEHICLE_LABELS[scenario.vehicle]} → ${VEHICLE_LABELS[draft.vehicle]}`);
   if (draft.time !== scenario.time) changes.push(`Départ ${scenario.time} → ${draft.time}`);
@@ -550,7 +581,10 @@ function CompareSheet({
             <ArrowRight className="text-muted-foreground" strokeWidth={3} aria-hidden="true" />
             <div className="chunk border-sky bg-sky-soft p-3 text-center">
               <p className="text-[12px] font-extrabold text-sky-ink">Autre scénario</p>
-              <p className="font-display text-[34px] leading-10 font-bold" data-testid="other-minutes">
+              <p
+                className="font-display text-[34px] leading-10 font-bold"
+                data-testid="other-minutes"
+              >
                 {Math.round(outcome.minutes)}
                 <span className="ml-1 text-[16px] font-semibold">min</span>
               </p>
