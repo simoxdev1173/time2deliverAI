@@ -1,0 +1,298 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+@import "leaflet/dist/leaflet.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ * --popover colours dropdown, select, menu and popover panels and follows --card;
+ * --accent colours their highlighted item.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --font-sans: "Nunito", ui-rounded, system-ui, sans-serif;
+  --font-display: "Fredoka", "Nunito", ui-rounded, sans-serif;
+  --color-green: var(--green);
+  --color-green-d: var(--green-d);
+  --color-green-soft: var(--green-soft);
+  --color-green-ink: var(--green-ink);
+  --color-sky: var(--sky);
+  --color-sky-d: var(--sky-d);
+  --color-sky-soft: var(--sky-soft);
+  --color-sky-ink: var(--sky-ink);
+  --color-sun: var(--sun);
+  --color-sun-d: var(--sun-d);
+  --color-sun-soft: var(--sun-soft);
+  --color-sun-ink: var(--sun-ink);
+  --color-coral: var(--coral);
+  --color-coral-d: var(--coral-d);
+  --color-coral-soft: var(--coral-soft);
+  --color-coral-ink: var(--coral-ink);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-faint: var(--faint);
+  --color-map: var(--map);
+  --color-grey-soft: var(--grey-soft);
+  --color-skin: var(--skin);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 1rem;
+  /* Time2Deliver AI palette */
+  --green: oklch(0.748 0.229 137.6); /* #58CC02 */
+  --green-d: oklch(0.633 0.193 137.5); /* #46A302 */
+  --green-soft: oklch(0.954 0.047 130.7);
+  --green-ink: oklch(0.51 0.16 138.8);
+  --sky: oklch(0.718 0.151 237.1); /* #1CB0F6 */
+  --sky-d: oklch(0.648 0.136 236.9);
+  --sky-soft: oklch(0.954 0.028 228);
+  --sky-ink: oklch(0.517 0.116 240.6);
+  --sun: oklch(0.857 0.175 88.5); /* #FFC800 */
+  --sun-d: oklch(0.792 0.162 88.9);
+  --sun-soft: oklch(0.966 0.053 94.4);
+  --sun-ink: oklch(0.483 0.1 82.4);
+  --coral: oklch(0.727 0.176 41.2);
+  --coral-d: oklch(0.646 0.17 40.8);
+  --coral-soft: oklch(0.949 0.027 43.7);
+  --coral-ink: oklch(0.501 0.153 38.1);
+  --line: oklch(0.922 0 0); /* #E5E5E5 */
+  --ink: oklch(0.356 0 0); /* #3C3C3C */
+  --faint: oklch(0.754 0 0);
+  --map: oklch(0.967 0.026 130.9);
+  --grey-soft: oklch(0.964 0 0);
+  --skin: oklch(0.856 0.079 63.3);
+
+  --background: oklch(1 0 0);
+  --foreground: var(--ink);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--ink);
+  --popover: var(--card);
+  --popover-foreground: var(--card-foreground);
+  --primary: var(--green);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: var(--sky-soft);
+  --secondary-foreground: var(--sky-ink);
+  --muted: var(--grey-soft);
+  --muted-foreground: oklch(0.528 0 0); /* #6B6B6B */
+  --accent: var(--sky-soft);
+  --accent-foreground: var(--sky-ink);
+  --destructive: oklch(0.671 0.217 25.2);
+  --destructive-foreground: oklch(1 0 0);
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--sky);
+  --chart-1: var(--sky);
+  --chart-2: var(--green);
+  --chart-3: var(--sun);
+  --chart-4: var(--coral);
+  --chart-5: var(--ink);
+  --sidebar: oklch(1 0 0);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--green);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: var(--sky-soft);
+  --sidebar-accent-foreground: var(--sky-ink);
+  --sidebar-border: var(--line);
+  --sidebar-ring: var(--sky);
+}
+
+/* Cards and tiles: 2px grey border with a thicker bottom edge. */
+@utility chunk {
+  border: 2px solid var(--line);
+  border-bottom-width: 5px;
+  border-radius: 18px;
+  background-color: var(--card);
+}
+
+/* Chunky 3D button: set --edge to the darker bottom colour. */
+@utility press {
+  box-shadow: 0 5px 0 var(--edge, var(--line));
+  transition:
+    transform 80ms ease,
+    box-shadow 80ms ease,
+    filter 120ms ease;
+  &:hover:not(:disabled) {
+    filter: brightness(1.04);
+  }
+  &:active:not(:disabled) {
+    transform: translateY(5px);
+    box-shadow: 0 0 0 var(--edge, var(--line));
+  }
+  &:focus-visible {
+    outline: 3px solid var(--sky);
+    outline-offset: 3px;
+  }
+}
+
+@utility focus-ring {
+  &:focus-visible {
+    outline: 3px solid var(--sky);
+    outline-offset: 2px;
+  }
+}
+
+@keyframes diq-ride {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-3px) rotate(-1.5deg); }
+}
+@utility animate-ride {
+  animation: diq-ride 0.7s ease-in-out infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+@keyframes diq-pop {
+  0% { transform: scale(0.85); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@utility animate-pop {
+  animation: diq-pop 0.35s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/* Map: Leaflet chrome in the app's look */
+.diq-map .leaflet-container {
+  font-family: var(--font-sans);
+  background: var(--map);
+  z-index: 0;
+}
+.diq-map .leaflet-control-zoom {
+  border: 2px solid var(--line);
+  border-bottom-width: 4px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: none;
+}
+.diq-map .leaflet-control-zoom a {
+  color: var(--ink);
+  font-weight: 900;
+  width: 36px;
+  height: 36px;
+  line-height: 34px;
+  border-bottom-color: var(--line);
+}
+.diq-map .leaflet-control-attribution {
+  font-size: 10px;
+  font-weight: 700;
+  border-top-left-radius: 8px;
+}
+.diq-pin {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: max-content;
+}
+.diq-pin-dot {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 3px solid #fff;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 900;
+  font-size: 17px;
+  flex: none;
+}
+.diq-pin-a .diq-pin-dot { background: var(--green); box-shadow: 0 3px 0 var(--green-d); }
+.diq-pin-b .diq-pin-dot { background: var(--sky); box-shadow: 0 3px 0 var(--sky-d); }
+.diq-pin-b { flex-direction: row-reverse; transform: translateX(calc(-100% + 40px)); }
+.diq-pin-label {
+  background: #fff;
+  border-radius: 999px;
+  padding: 3px 11px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.diq-dist {
+  width: max-content;
+  transform: translate(-50%, -50%);
+  background: var(--sun);
+  box-shadow: 0 3px 0 var(--sun-d);
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-weight: 900;
+  font-size: 15px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-weight: 700;
+  }
+}
